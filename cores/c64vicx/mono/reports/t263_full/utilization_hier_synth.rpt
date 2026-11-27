@@ -1,0 +1,233 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date         : Fri Nov 27 16:33:39 2026
+| Host         : (local) running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 8 -file build_t263_full/utilization_hier_synth.rpt
+| Design       : top
+| Device       : xc7a50tfgg484-1
+| Speed File   : -1
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------------------------------+----------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+|                   Instance                  |                 Module                 | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
++---------------------------------------------+----------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+| top                                         |                                  (top) |      33090 |      31745 |     882 |  463 | 31423 |     65 |     33 |         23 |
+|   (top)                                     |                                  (top) |         65 |         65 |       0 |    0 |  1866 |      0 |      0 |          0 |
+|   ai2c                                      |                                app_i2c |         63 |         63 |       0 |    0 |    86 |      0 |      0 |          0 |
+|   ain                                       |                              app_input |         76 |         76 |       0 |    0 |   154 |      0 |      0 |          0 |
+|   arb                                       |                                mig_arb |        337 |        333 |       4 |    0 |   516 |      0 |      0 |          0 |
+|   bio                                       |                               bling_io |         73 |         65 |       8 |    0 |    55 |      0 |      0 |          0 |
+|   bkb                                       |                         bling_keyboard |        104 |        104 |       0 |    0 |    97 |      0 |      0 |          0 |
+|   bridge                                    |                         cpu_mem_bridge |         61 |         61 |       0 |    0 |   266 |      0 |      0 |          0 |
+|   c64                                       |                               c64_core |      19075 |      18517 |     310 |  248 | 14206 |     37 |     21 |         12 |
+|     (c64)                                   |                               c64_core |        108 |        108 |       0 |    0 |  2644 |      0 |      0 |          0 |
+|     c64                                     |                                c64_top |      17787 |      17283 |     256 |  248 | 10488 |     12 |     20 |         12 |
+|       (c64)                                 |                                c64_top |         42 |         42 |       0 |    0 |   242 |      0 |      1 |          0 |
+|       c64_bus_arbiter_0                     |                        c64_bus_arbiter |        101 |        101 |       0 |    0 |    43 |      0 |      0 |          0 |
+|       c64_redip_cia_0                       |                          c64_redip_cia |        637 |        637 |       0 |    0 |   379 |      0 |      0 |          0 |
+|         (c64_redip_cia_0)                   |                          c64_redip_cia |         86 |         86 |       0 |    0 |    26 |      0 |      0 |          0 |
+|         cia_core_0                          |                            cia_core_12 |        551 |        551 |       0 |    0 |   353 |      0 |      0 |          0 |
+|           tod                               |                             cia_tod_22 |        177 |        177 |       0 |    0 |   121 |      0 |      0 |          0 |
+|             (tod)                           |                             cia_tod_22 |        162 |        162 |       0 |    0 |   118 |      0 |      0 |          0 |
+|           ports                             |                           cia_ports_18 |        118 |        118 |       0 |    0 |    51 |      0 |      0 |          0 |
+|           serial                            |                          cia_serial_19 |         55 |         55 |       0 |    0 |    43 |      0 |      0 |          0 |
+|           timer_b                           |                           cia_timer_21 |         61 |         61 |       0 |    0 |    40 |      0 |      0 |          0 |
+|       c64_redip_cia_1                       |          c64_redip_cia__parameterized0 |        475 |        475 |       0 |    0 |   351 |      0 |      0 |          0 |
+|         cia_core_0                          |                               cia_core |        459 |        459 |       0 |    0 |   351 |      0 |      0 |          0 |
+|           ports                             |                              cia_ports |         58 |         58 |       0 |    0 |    51 |      0 |      0 |          0 |
+|           timer_a                           |                              cia_timer |         53 |         53 |       0 |    0 |    40 |      0 |      0 |          0 |
+|           timer_b                           |                           cia_timer_10 |         67 |         67 |       0 |    0 |    40 |      0 |      0 |          0 |
+|           tod                               |                                cia_tod |        166 |        166 |       0 |    0 |   121 |      0 |      0 |          0 |
+|             (tod)                           |                                cia_tod |        151 |        151 |       0 |    0 |   118 |      0 |      0 |          0 |
+|       c64_redip_sid_0                       |                          c64_redip_sid |       1795 |       1546 |      26 |  223 |  1137 |      4 |      5 |          2 |
+|         (c64_redip_sid_0)                   |                          c64_redip_sid |        348 |        348 |       0 |    0 |    37 |      0 |      0 |          0 |
+|         dc_blocker_0                        |                             dc_blocker |         73 |         73 |       0 |    0 |    43 |      0 |      0 |          0 |
+|         dc_blocker_1                        |                           dc_blocker_8 |         73 |         73 |       0 |    0 |    43 |      0 |      0 |          0 |
+|         sid_api_0                           |                                sid_api |       1269 |       1020 |      26 |  223 |   916 |      4 |      5 |          2 |
+|           core                              |                               sid_core |       1239 |        990 |      26 |  223 |   855 |      4 |      5 |          2 |
+|             (core)                          |                               sid_core |         44 |         44 |       0 |    0 |    94 |      0 |      0 |          0 |
+|             control                         |                            sid_control |        284 |        223 |      10 |   51 |   186 |      0 |      0 |          0 |
+|             envelope                        |                           sid_envelope |        162 |        113 |       0 |   49 |    65 |      0 |      0 |          0 |
+|             filter                          |                             sid_filter |        274 |        242 |      16 |   16 |   203 |      0 |      1 |          1 |
+|               (filter)                      |                             sid_filter |        269 |        237 |      16 |   16 |   203 |      0 |      1 |          1 |
+|             waveform                        |                           sid_waveform |        478 |        371 |       0 |  107 |   295 |      4 |      4 |          0 |
+|       c64_reu_0                             |                                c64_reu |       1164 |       1164 |       0 |    0 |   195 |      0 |      0 |          0 |
+|       cpu6510_0                             |                                cpu6510 |       1647 |       1647 |       0 |    0 |   269 |      0 |      0 |          0 |
+|         (cpu6510_0)                         |                                cpu6510 |         59 |         59 |       0 |    0 |   140 |      0 |      0 |          0 |
+|         CPU_6502N.cpu                       |                              proc_core |       1588 |       1588 |       0 |    0 |   129 |      0 |      0 |          0 |
+|           ctrl                              |                           proc_control |        252 |        252 |       0 |    0 |    22 |      0 |      0 |          0 |
+|           regs                              |                         proc_registers |       1333 |       1333 |       0 |    0 |   101 |      0 |      0 |          0 |
+|       turbo                                 |                              c64_turbo |        299 |        299 |       0 |    0 |   203 |      0 |      0 |          0 |
+|       vicx_0                                |                               vicx_c64 |       9312 |       9094 |     218 |    0 |  5868 |      8 |     14 |         10 |
+|         u_vicx                              |                                   vicx |       9300 |       9082 |     218 |    0 |  5868 |      8 |     14 |         10 |
+|           (u_vicx)                          |                                   vicx |       2331 |       2195 |     136 |    0 |  1943 |      1 |      4 |          4 |
+|           gen_layers[0].lay                 |                             vicx_layer |       2042 |       2042 |       0 |    0 |   573 |      1 |      0 |          3 |
+|           gen_layers[1].lay                 |                           vicx_layer_3 |       2043 |       2043 |       0 |    0 |   573 |      1 |      0 |          3 |
+|           gen_spr.spr                       |                           vicx_sprites |       2884 |       2802 |      82 |    0 |  2779 |      5 |     10 |          0 |
+|       vicx_mem_0                            |                               vicx_mem |         99 |         99 |       0 |    0 |   186 |      0 |      0 |          0 |
+|       video_kawari_0                        |                           vicii_kawari |       2198 |       2161 |      12 |   25 |  1560 |      0 |      0 |          0 |
+|         vic_inst                            |                                  vicii |       2168 |       2131 |      12 |   25 |  1558 |      0 |      0 |          0 |
+|           (vic_inst)                        |                                  vicii |         90 |         85 |       0 |    5 |    82 |      0 |      0 |          0 |
+|           vic_addressgen                    |                             addressgen |         73 |         73 |       0 |    0 |    22 |      0 |      0 |          0 |
+|           vic_bus_access                    |                             bus_access |         35 |         23 |      12 |    0 |   102 |      0 |      0 |          0 |
+|           vic_cycles                        |                                 cycles |        112 |        112 |       0 |    0 |    13 |      0 |      0 |          0 |
+|           vic_pixel_sequencer               |                        pixel_sequencer |         79 |         79 |       0 |    0 |   221 |      0 |      0 |          0 |
+|           vic_raster                        |                                 raster |        286 |        286 |       0 |    0 |    49 |      0 |      0 |          0 |
+|           vic_registers                     |                              registers |        665 |        665 |       0 |    0 |   303 |      0 |      0 |          0 |
+|           vic_sprites                       |                                sprites |        791 |        771 |       0 |   20 |   739 |      0 |      0 |          0 |
+|     cart                                    |                              cart_slot |        997 |        943 |      54 |    0 |   793 |      1 |      1 |          0 |
+|       (cart)                                |                              cart_slot |        221 |        167 |      54 |    0 |   633 |      1 |      1 |          0 |
+|       model                                 |                          c64_cartridge |        776 |        776 |       0 |    0 |   160 |      0 |      0 |          0 |
+|         (model)                             |                          c64_cartridge |        150 |        150 |       0 |    0 |    28 |      0 |      0 |          0 |
+|         c64_action_replay_0                 |                      c64_action_replay |         78 |         78 |       0 |    0 |    17 |      0 |      0 |          0 |
+|           u4                                |                        LS273_D_FF_8BIT |         58 |         58 |       0 |    0 |     8 |      0 |      0 |          0 |
+|         c64_eeprom_0                        |                       c64_eeprom_93c86 |        407 |        407 |       0 |    0 |    70 |      0 |      0 |          0 |
+|         c64_flash_0                         |                          c64_flash_amd |        141 |        141 |       0 |    0 |    45 |      0 |      0 |          0 |
+|     mem                                     |                                c64_mem |         56 |         56 |       0 |    0 |    65 |     24 |      0 |          0 |
+|     slot                                    |                              slot_port |        127 |        127 |       0 |    0 |   215 |      0 |      0 |          0 |
+|   cfill                                     |                              cart_fill |        290 |        202 |      88 |    0 |   173 |      0 |      0 |          0 |
+|   cled                                      |                              case_leds |         58 |         58 |       0 |    0 |    48 |      0 |      0 |          0 |
+|   con                                       |                               con_ring |         18 |         18 |       0 |    0 |   128 |      0 |      0 |          0 |
+|   ddr                                       |                              ddr2_ctrl |        785 |        753 |       0 |   32 |  1314 |      0 |      0 |          0 |
+|     cs                                      |                                cal_seq |        417 |        385 |       0 |   32 |   323 |      0 |      0 |          0 |
+|     u_lean                                  |                              ddr2_lean |        368 |        368 |       0 |    0 |   991 |      0 |      0 |          0 |
+|       (u_lean)                              |                              ddr2_lean |        312 |        312 |       0 |    0 |   717 |      0 |      0 |          0 |
+|       lane0                                 |                            ddr2_rdlane |         22 |         22 |       0 |    0 |   128 |      0 |      0 |          0 |
+|       lane1                                 |                         ddr2_rdlane_11 |         22 |         22 |       0 |    0 |   128 |      0 |      0 |          0 |
+|   gtp                                       |                               hdmi_gtp |        303 |        296 |       0 |    7 |   343 |      0 |      0 |          0 |
+|     core                                    |                                gt_hdmi |        300 |        293 |       0 |    7 |   343 |      0 |      0 |          0 |
+|       inst                                  |                        gt_hdmi_support |        300 |        293 |       0 |    7 |   343 |      0 |      0 |          0 |
+|         gt_hdmi_init_i                      |                           gt_hdmi_init |        281 |        281 |       0 |    0 |   329 |      0 |      0 |          0 |
+|           gt0_txresetfsm_i                  |                 gt_hdmi_TX_STARTUP_FSM |         71 |         71 |       0 |    0 |    83 |      0 |      0 |          0 |
+|             (gt0_txresetfsm_i)              |                 gt_hdmi_TX_STARTUP_FSM |         65 |         65 |       0 |    0 |    65 |      0 |      0 |          0 |
+|           gt1_txresetfsm_i                  |               gt_hdmi_TX_STARTUP_FSM_0 |         70 |         70 |       0 |    0 |    82 |      0 |      0 |          0 |
+|             (gt1_txresetfsm_i)              |               gt_hdmi_TX_STARTUP_FSM_0 |         64 |         64 |       0 |    0 |    64 |      0 |      0 |          0 |
+|           gt2_txresetfsm_i                  |               gt_hdmi_TX_STARTUP_FSM_1 |         70 |         70 |       0 |    0 |    82 |      0 |      0 |          0 |
+|             (gt2_txresetfsm_i)              |               gt_hdmi_TX_STARTUP_FSM_1 |         64 |         64 |       0 |    0 |    64 |      0 |      0 |          0 |
+|           gt3_txresetfsm_i                  |               gt_hdmi_TX_STARTUP_FSM_2 |         70 |         70 |       0 |    0 |    82 |      0 |      0 |          0 |
+|             (gt3_txresetfsm_i)              |               gt_hdmi_TX_STARTUP_FSM_2 |         64 |         64 |       0 |    0 |    64 |      0 |      0 |          0 |
+|   hdmi_enc                                  |                                   hdmi |        719 |        719 |       0 |    0 |   912 |      0 |      0 |          0 |
+|     (hdmi_enc)                              |                                   hdmi |         70 |         70 |       0 |    0 |   127 |      0 |      0 |          0 |
+|     tmds_channel_0                          |                           tmds_channel |         90 |         90 |       0 |    0 |    34 |      0 |      0 |          0 |
+|     tmds_channel_1                          |           tmds_channel__parameterized0 |         72 |         72 |       0 |    0 |    32 |      0 |      0 |          0 |
+|     tmds_channel_2                          |           tmds_channel__parameterized1 |         71 |         71 |       0 |    0 |    32 |      0 |      0 |          0 |
+|     true_hdmi_output.packet_picker_inst     |                          packet_picker |        372 |        372 |       0 |    0 |   642 |      0 |      0 |          0 |
+|       (true_hdmi_output.packet_picker_inst) |                          packet_picker |        248 |        248 |       0 |    0 |   595 |      0 |      0 |          0 |
+|       audio_clock_regeneration_packet       |        audio_clock_regeneration_packet |        124 |        124 |       0 |    0 |    47 |      0 |      0 |          0 |
+|   i2c                                       |                              cdce_mode |         72 |         72 |       0 |    0 |    44 |      0 |      0 |          0 |
+|   i2s                                       |                                i2s_out |        127 |        127 |       0 |    0 |    79 |      0 |      0 |          1 |
+|   kb                                        |                          c64u_keyboard |        314 |        314 |       0 |    0 |   267 |      0 |      0 |          0 |
+|   mctl                                      |                               mode_ctl |         95 |         95 |       0 |    0 |   124 |      0 |      0 |          0 |
+|   mreq                                      |                               mode_req |         55 |         55 |       0 |    0 |   107 |      0 |      0 |          0 |
+|   mtim                                      |                            hdmi_timing |        415 |        415 |       0 |    0 |   174 |      0 |      0 |          0 |
+|   ovl                                       |                                overlay |        461 |        386 |      24 |   51 |   298 |      3 |      1 |          0 |
+|   pxl                                       |                              pix_layer |        589 |        513 |       0 |   76 |  1304 |      2 |      0 |          3 |
+|   rep                                       |                               tmds_rep |        109 |        109 |       0 |    0 |   131 |      0 |      0 |          0 |
+|   rmii                                      |                       rmii_transceiver |        137 |        137 |       0 |    0 |   109 |      0 |      0 |          0 |
+|     i_receive_crc                           |                          default_crc32 |         55 |         55 |       0 |    0 |    32 |      0 |      0 |          0 |
+|   rvd                                       |                                 rv_dbg |         38 |         38 |       0 |    0 |   439 |      0 |      0 |          0 |
+|   scaler                                    |                             vic_scaler |        198 |        174 |       0 |   24 |   176 |     16 |      0 |          0 |
+|   sockaud                                   |                             sock_audio |        157 |        157 |       0 |    0 |   215 |      0 |      0 |          2 |
+|   tio                                       |                                 trx_io |         82 |         82 |       0 |    0 |   662 |      0 |      0 |          0 |
+|   tsys                                      |                                trx_sys |        442 |        442 |       0 |    0 |   440 |      0 |      0 |          0 |
+|   txt                                       |                               c64_text |        315 |        259 |      56 |    0 |   491 |      0 |      0 |          0 |
+|     (txt)                                   |                               c64_text |        291 |        259 |      32 |    0 |   491 |      0 |      0 |          0 |
+|   ult                                       |                           ultimate_sys |       7220 |       6803 |     392 |   25 |  5626 |      7 |     11 |          5 |
+|     (ult)                                   |                           ultimate_sys |        114 |        114 |       0 |    0 |   596 |      0 |      1 |          0 |
+|     i_cpu                                   |                         rvlite_wrapper |       2853 |       2581 |     272 |    0 |   959 |      6 |      2 |          4 |
+|       i_core                                |                                   core |        879 |        879 |       0 |    0 |   518 |      0 |      2 |          4 |
+|         i_gprf                              |                                   gprf |        145 |        145 |       0 |    0 |     0 |      0 |      2 |          0 |
+|           a                                 |                                  dsram |        132 |        132 |       0 |    0 |     0 |      0 |      1 |          0 |
+|         i_csr                               |                                    csr |          9 |          9 |       0 |    0 |   101 |      0 |      0 |          0 |
+|         i_decode                            |                                 decode |        487 |        487 |       0 |    0 |   107 |      0 |      0 |          0 |
+|         i_exec                              |                                execute |        237 |        237 |       0 |    0 |   272 |      0 |      0 |          4 |
+|           (i_exec)                          |                                execute |        189 |        189 |       0 |    0 |   238 |      0 |      0 |          0 |
+|       i_dmem                                |          bus_converter__parameterized0 |       1115 |       1115 |       0 |    0 |   129 |      0 |      0 |          0 |
+|       i_imem                                |                          bus_converter |         35 |         35 |       0 |    0 |    61 |      0 |      0 |          0 |
+|       r_dcache.i_dcache                     |                              rv_dcache |        474 |        346 |     128 |    0 |   172 |      2 |      0 |          0 |
+|       r_icache.i_cache                      |                              rv_icache |        351 |        207 |     144 |    0 |    79 |      2 |      0 |          0 |
+|         (r_icache.i_cache)                  |                              rv_icache |          6 |          6 |       0 |    0 |    66 |      0 |      0 |          0 |
+|         i_cache_ram                         |                  dsram__parameterized1 |        150 |        150 |       0 |    0 |     0 |      2 |      0 |          0 |
+|         i_tag_ram                           |                  dsram__parameterized0 |        195 |         51 |     144 |    0 |    13 |      0 |      0 |          0 |
+|     i_drive                                 |                             drive_unit |       1849 |       1755 |      94 |    0 |  1385 |      0 |      1 |          0 |
+|       (i_drive)                             |                             drive_unit |         48 |         48 |       0 |    0 |   257 |      0 |      0 |          0 |
+|       i_drive                               |                            c1541_drive |       1552 |       1552 |       0 |    0 |  1001 |      0 |      1 |          0 |
+|         r_snd.i_snd                         |                           floppy_sound |         51 |         51 |       0 |    0 |    73 |      0 |      0 |          0 |
+|         i_cpu                               |                          cpu_part_1541 |        956 |        956 |       0 |    0 |   529 |      0 |      0 |          0 |
+|           (i_cpu)                           |                          cpu_part_1541 |         15 |         15 |       0 |    0 |    63 |      0 |      0 |          0 |
+|           cpu                               |                                cpu6502 |        662 |        662 |       0 |    0 |   120 |      0 |      0 |          0 |
+|             core                            |                          drv_proc_core |        653 |        653 |       0 |    0 |   120 |      0 |      0 |          0 |
+|               ctrl                          |                       drv_proc_control |        109 |        109 |       0 |    0 |    19 |      0 |      0 |          0 |
+|               regs                          |                     drv_proc_registers |        544 |        544 |       0 |    0 |    99 |      0 |      0 |          0 |
+|           via1                              |                                via6522 |        134 |        134 |       0 |    0 |   161 |      0 |      0 |          0 |
+|           via2                              |                via6522__parameterized0 |        145 |        145 |       0 |    0 |   185 |      0 |      0 |          0 |
+|         i_flop                              |                                 floppy |        457 |        457 |       0 |    0 |   344 |      0 |      1 |          0 |
+|           (i_flop)                          |                                 floppy |        175 |        175 |       0 |    0 |   141 |      0 |      0 |          0 |
+|           fetch_wb                          |                             floppy_mem |        175 |        175 |       0 |    0 |    61 |      0 |      0 |          0 |
+|           params                            |                       floppy_param_mem |          5 |          5 |       0 |    0 |    52 |      0 |      1 |          0 |
+|             (params)                        |                       floppy_param_mem |          5 |          5 |       0 |    0 |    52 |      0 |      0 |          0 |
+|           stream                            |                          floppy_stream |        102 |        102 |       0 |    0 |    90 |      0 |      0 |          0 |
+|             (stream)                        |                          floppy_stream |         97 |         97 |       0 |    0 |    74 |      0 |      0 |          0 |
+|       i_mem                                 |                              drive_mem |        249 |        155 |      94 |    0 |   127 |      0 |      0 |          0 |
+|     i_eth                                   |                     ethernet_interface |        463 |        463 |       0 |    0 |   737 |      0 |      3 |          1 |
+|       i_arb                                 | mem_bus_arbiter_pri_32__parameterized1 |         33 |         33 |       0 |    0 |    60 |      0 |      0 |          0 |
+|       i_free                                |                             free_queue |         90 |         90 |       0 |    0 |   100 |      0 |      1 |          1 |
+|         (i_free)                            |                             free_queue |         90 |         90 |       0 |    0 |   100 |      0 |      0 |          1 |
+|       i_rx                                  |                             eth_filter |        208 |        208 |       0 |    0 |   306 |      0 |      1 |          0 |
+|         (i_rx)                              |                             eth_filter |         97 |         97 |       0 |    0 |   206 |      0 |      0 |          0 |
+|         i_fifo                              |                          async_fifo_ft |        111 |        111 |       0 |    0 |    98 |      0 |      1 |          0 |
+|       i_tx                                  |                           eth_transmit |        131 |        131 |       0 |    0 |   270 |      0 |      1 |          0 |
+|         (i_tx)                              |                           eth_transmit |         66 |         66 |       0 |    0 |   147 |      0 |      0 |          0 |
+|         i_fifo                              |          async_fifo_ft__parameterized0 |         62 |         62 |       0 |    0 |   118 |      0 |      1 |          0 |
+|     i_flash                                 |      spi_peripheral_io__parameterized0 |         43 |         43 |       0 |    0 |    57 |      0 |      0 |          0 |
+|     i_flash_gate                            |                             flash_gate |        167 |        167 |       0 |    0 |   133 |      0 |      0 |          0 |
+|     i_itu                                   |                                    itu |        205 |        189 |       0 |   16 |   214 |      0 |      0 |          0 |
+|       (i_itu)                               |                                    itu |         97 |         97 |       0 |    0 |   121 |      0 |      0 |          0 |
+|       r_uart.uart                           |                     uart_peripheral_io |        105 |         89 |       0 |   16 |    92 |      0 |      0 |          0 |
+|     i_sd                                    |                      spi_peripheral_io |         63 |         63 |       0 |    0 |    73 |      0 |      0 |          0 |
+|       spi1                                  |                                    spi |         53 |         53 |       0 |    0 |    42 |      0 |      0 |          0 |
+|     i_uci                                   |                               uci_unit |        172 |        172 |       0 |    0 |   206 |      0 |      1 |          0 |
+|       i_cmd                                 |                      command_interface |        121 |        121 |       0 |    0 |    89 |      0 |      1 |          0 |
+|         i_protocol                          |                       command_protocol |        120 |        120 |       0 |    0 |    87 |      0 |      0 |          0 |
+|       i_bridge                              |                         io_bus_bridge2 |         49 |         49 |       0 |    0 |    76 |      0 |      0 |          0 |
+|         i_heen                              |                       synchronizer_gzw |         37 |         37 |       0 |    0 |    53 |      0 |      0 |          0 |
+|     i_usb                                   |                          usb_host_nano |        707 |        672 |      26 |    9 |   704 |      1 |      1 |          0 |
+|       i_bridge_to_mem_ctrl                  |                     bridge_to_mem_ctrl |         39 |         23 |      16 |    0 |    58 |      0 |      0 |          0 |
+|         i_cmd_fifo                          |          async_fifo_ft__parameterized1 |         39 |         23 |      16 |    0 |    58 |      0 |      0 |          0 |
+|       i_intf                                |                     usb_host_interface |        225 |        216 |       0 |    9 |   181 |      0 |      0 |          0 |
+|         i_ulpi                              |                               ulpi_bus |         52 |         52 |       0 |    0 |    38 |      0 |      0 |          0 |
+|         i_tx                                |                                ulpi_tx |        113 |        104 |       0 |    9 |    68 |      0 |      0 |          0 |
+|       i_memctrl                             |                        usb_memory_ctrl |         75 |         75 |       0 |    0 |   138 |      0 |      0 |          0 |
+|         i_align                             |                     align_read_to_bram |         27 |         27 |       0 |    0 |    59 |      0 |      0 |          0 |
+|       i_nano                                |                                   nano |        201 |        191 |      10 |    0 |    76 |      0 |      1 |          0 |
+|         i_core                              |                               nano_cpu |        126 |        116 |      10 |    0 |    71 |      0 |      0 |          0 |
+|           i_alu                             |                               nano_alu |         60 |         60 |       0 |    0 |    19 |      0 |      0 |          0 |
+|         i_buf_ram                           |                             dpram_8x16 |         74 |         74 |       0 |    0 |     0 |      0 |      1 |          0 |
+|       i_nano_io                             |                        nano_minimal_io |         20 |         20 |       0 |    0 |    61 |      0 |      0 |          0 |
+|       i_seq                                 |                         host_sequencer |        112 |        112 |       0 |    0 |   137 |      0 |      0 |          0 |
+|         (i_seq)                             |                         host_sequencer |         95 |         95 |       0 |    0 |   125 |      0 |      0 |          0 |
+|     i_wifi                                  |                               uart_dma |        493 |        493 |       0 |    0 |   474 |      0 |      2 |          0 |
+|       (i_wifi)                              |                               uart_dma |         17 |         17 |       0 |    0 |   103 |      0 |      0 |          0 |
+|       i_rxfifo                              |              sync_fifo__parameterized0 |         52 |         52 |       0 |    0 |    31 |      0 |      1 |          0 |
+|       rx_dma_inst                           |                                 rx_dma |        116 |        116 |       0 |    0 |   109 |      0 |      0 |          0 |
+|       tx_dma_inst                           |                                 tx_dma |        174 |        174 |       0 |    0 |   124 |      0 |      1 |          0 |
+|         (tx_dma_inst)                       |                                 tx_dma |         96 |         96 |       0 |    0 |    88 |      0 |      0 |          0 |
+|         r_fifo.i_fifo                       |                              sync_fifo |         78 |         78 |       0 |    0 |    36 |      0 |      1 |          0 |
+|   usb                                       |                                usb_phy |         15 |         15 |       0 |    0 |    78 |      0 |      0 |          0 |
+|   vddr                                      |                               vicx_ddr |         76 |         76 |       0 |    0 |   201 |      0 |      0 |          0 |
+|   vxram                                     |                            vicx_c64ram |         26 |         26 |       0 |    0 |    78 |      0 |      0 |          0 |
+|   win                                       |                                dma_win |        150 |        150 |       0 |    0 |   134 |      0 |      0 |          0 |
++---------------------------------------------+----------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+
+

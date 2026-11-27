@@ -1,0 +1,8 @@
+# C64-vicx (T263), investigation only: the trx64 C64 without ring and monitor, plus VIC-X. NOT a finished descriptor:
+# the fields the pipeline needs (version, contract, app, delivery, sources, mono_env) are set when the core has its
+# own app and a build inside this repository's flow. Today the flat build runs from a patched copy of TRX64-Ultimate
+# (mono/FROM, mono/import.sh, mono/build.sh); nothing in ci/ knows this file.
+id           = "c64vicx"                 # T263 Q12 is open: c64vicx or c64x
+name         = "C64 with VIC-X"
+experimental = true
+build_only   = true

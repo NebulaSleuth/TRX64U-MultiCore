@@ -1,0 +1,14 @@
+C64-vicx: sources and licences
+
+mono/patches/0001-vicx-port.patch holds, as a patch against TRX64-Ultimate (mono/FROM):
+
+- VIC-X by Michael Hartman, https://github.com/NebulaSleuth/VIC-X, hdl/vicx.vhd, vicx_layer.vhd and
+  vicx_sprites.vhd of main at 98b9eeb with the licence lines of branch chore/gpl3 (b3de072). GPL-3.0-or-later (VIC-X's LICENSE and the
+  SPDX and copyright lines in each file).
+- The adapters and glue that put VIC-X into the trx64 C64 (cores/vicx/vicx_c64.vhd, vicx_mem.v,
+  designs/c64_basic/vicx_ddr.v, vicx_c64ram.v, stubs/, and the changes to cores/icepi and designs/c64_basic),
+  from the private repository TRX64-VIC-X at d84ea2d. GPL-3.0-or-later.
+- stubs/overlay_stub.v is this repository's own stub (cores/neogeo/mono/stubs).
+
+TRX64-Ultimate itself is not copied into this repository: mono/import.sh takes it from a clone at the commit of
+mono/FROM. Its licences are in its LICENSING.md and PROVENANCE.md.

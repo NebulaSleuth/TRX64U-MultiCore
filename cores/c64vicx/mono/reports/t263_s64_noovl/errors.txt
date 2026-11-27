@@ -1,0 +1,3 @@
+ERROR: [Place 46-13] The placer could not place more than 5 percent of the moveable instances in the design. This could be due to tight pblock constraints or other physical constraints. Please analyze your design to see if more placement flexibility can be provided to the tools (ie. Make pblock sizes larger).  The first 20 instances that could not be placed are listed below. 
+ERROR: [Place 30-99] Placer failed with error: 'Need spiral search for more than 5% of movable instances!'
+ERROR: [Common 17-69] Command failed: Placer could not place all instances

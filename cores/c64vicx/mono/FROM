@@ -1,0 +1,5 @@
+# The trx64 C64 this core is made from (T263 D7: TRX64-Ultimate's designs/c64_basic at a pinned commit).
+# import.sh exports this commit into mono/work/ and applies mono/patches/ on top.
+repo   = https://github.com/Jondalar/TRX64-Ultimate
+commit = bd6e6827561bddec09058ed994297cbe01cc2c2c
+# T263 1.3.1 names 23d25554 (2026-11-23); that id is not in the public history. bd6e682 is main of 2026-11-25.
