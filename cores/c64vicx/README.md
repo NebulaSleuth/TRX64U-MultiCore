@@ -80,8 +80,23 @@ blocks this bitstream leaves out (streams, sampler, WiFi).
 - **Run:** the VIC-X conformance tests (`run_vicx_tests.py` of the port's repository): 34 of 35 pass. t27_windows and t28_dma
   pass with the REU on and 16 MB (they fail with the defaults, REU off and 2 MB: XRAM is the REU's memory). t02_stock_unlock
   fails with 02 as in every build so far: it is the test for VIC-X switched off, and this build has no switch.
-- **Not run:** the demos, a drive and a disk image, a cartridge, sound, the menu's pages one by one, the picture on HDMI
-  looked at by a person, a save of the settings.
+- **Run:** the nine VIC-X demos, each started from its REU image and PRG (`run_demo.py`) and looked at on the HDMI picture by
+  the core's author; the frame rate is the demo's own readout.
+
+  | Demo | Result |
+  |---|---|
+  | `parallax` | looks right, FPS 50 |
+  | `bullets` | looks right, 64 sprites. A bullet goes at the top and left edge when its corner reaches 0: the demo's bounds test (`0 <= x < 328`, `0 <= y < 208`), not VIC-X |
+  | `bigworld` | looks right, FPS 50, with its music: the two SIDs sound |
+  | `gallery` | looks right, FPS 50 |
+  | `wide` | looks right, FPS 50 |
+  | `sixteen` | looks right |
+  | `blitter` | runs, FPS 32 in the expand scene (that scene is at half rate on the MiSTer too). Garbage in the bottom rows for a moment when the lists scene starts: the demo writes its lists into rows 184-199 before it turns the split on that hides them |
+  | `desktop` | runs with a joystick in port 2. No mouse: the trx64 C64 has no 1351 or paddle path (POTX/POTY read `$FF`) |
+  | `timewarrior` | looks right (16 MB REU image) |
+
+- **Run:** the menu opened from the keyboard stops the machine too (the state read "Frozen" while it was open).
+- **Not run:** a drive and a disk image, a cartridge, the menu's pages one by one, a save of the settings.
 - **Seen on the way, not this core's:** coreapp's crash guard keeps one counter for all cores (`lib_attempt` in the host's
   `boot.cfg`) and clears it only when a start finishes. A start that stops at missing ROM files leaves it set; the next start
   of a C64 core then skips its libraries, has no `c64.put_basic`, stops at the ROM files too and leaves it set again. It had to be
