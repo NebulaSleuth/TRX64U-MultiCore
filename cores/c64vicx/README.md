@@ -1,43 +1,105 @@
-# C64-vicx: investigation for T263
+# C64-vicx: the trx64 C64 with VIC-X, as a large core with its own app (T263)
 
-This folder asks one question of `docs/specs/T263-c64-vicx-core.md`: does the core it describes fit the XC7A50T?
-It is not a core of this repository yet. Nothing in `ci/` builds it, it has no app, and `mono/core.toml` is a
-placeholder.
+Spec: `docs/specs/T263-c64-vicx-core.md`. This folder is the core in the SDK's shape: its descriptor, its own app linked
+from the SDK package, and the scripts that build its bitstream and pack `c64vicx.cor`. It is not in the pipeline
+(`mono/core.toml`: `pipeline = false`); the section "Gateware: an import, not a copy" says why.
+
+Every statement below is marked **built** (made here, the output read), **run** (started on a board or in an emulator)
+or **read** (taken from the code or a document, not tried). Nothing here has been run yet.
 
 ## What is here
 
 | File | What it is |
 |---|---|
+| `mono/core.toml` | The core's descriptor: id `c64vicx`, name "C64 with VIC-X", large core, `pipeline = false`, the build variant |
 | `mono/FROM` | The TRX64-Ultimate commit the C64 is taken from (T263 D7) |
 | `mono/import.sh` | Exports that commit into `mono/work/` (ignored) and applies `mono/patches/` |
 | `mono/patches/0001-vicx-port.patch` | VIC-X and its glue: bus, the VIC-II's pixel flags, VRAM in the DDR2, XRAM on the REU's memory, XRAM windows, the picture path, and stubs for the blocks that can be cut |
 | `mono/patches/0002-sprite-sizes-switch.patch` | `TRX_VICX_SPR`: 64/16 or 128/32 sprites as a build switch |
-| `mono/build.sh` | Runs the flat build of `mono/work/designs/c64_basic` with T263's cut list |
-| `mono/reports/` | The runs' results and their utilisation reports |
+| `mono/patches/0003-core-identity.patch` | The identity word reads `VICX`, not `TRX2` |
+| `mono/build.sh` | Runs the flat build of `mono/work/designs/c64_basic` |
+| `mono/pack.sh` | Links the app from an SDK package and packs `c64vicx.cor` |
+| `mono/reports/` | The Vivado runs' results and reports |
+| `app/sdk.toml` | TOML B: what the app is linked from |
+| `app/gateware.toml` | TOML A: the registers of the bitstream, identity `VICX` |
+| `app/desc.core.toml`, `app/desc.toml` | The core's description (record 6 of the `.cor`): the descriptor's data, and the generated join with the menu |
+| `app/cut_menu.py` | Makes `desc.toml` and `ops.txt` from TRX64-Ultimate's menu and operation list |
+| `app/lib/` | The library `c64vicx`, the core's code, and the UCI library; `app/lib/PROVENANCE.md` says where each file is from and what changed |
 
-The glue in patch 0001 is not a sketch. Built with a longer cut list (below) it runs on a Commodore 64 Ultimate:
-30 of 33 VIC-X conformance tests pass and the eight VIC-X demos run.
+## The app (built)
 
-## How this differs from T263
+The gateware is TRX64-Ultimate's `c64_basic`, so the app is that machine's: the `trx64u` base library of TRX64-Ultimate
+at the commit of `mono/FROM`, without ring, monitor and online search (T263 D1, Q11 B), ported from base API 3.4 to 4.0
+and linked through the TOML B. The menu is `trx64u`'s without the Timewarp and Monitor pages and without the rows of the
+blocks this bitstream leaves out (streams, sampler, WiFi).
 
-| T263 | Here |
-|---|---|
-| D7: `c64_basic` at a pinned commit, ring and monitor cut by hand | The same base (a later commit, see `mono/FROM`); the cut blocks are replaced by stubs with the same ports, chosen by `TRX_CUT` |
-| D1: no ring, no debugger, no lens unit, no state bus | `trx_engine`, `trx_dbg` and `drv_dbg` are stubs. The lens unit and the state bus's pages are still in `trx_io`, `trx_sys` and `dma_win` |
-| D2: full VIC-X; streams, sampler, turbo, JTAG master and SID count give way | Streams and sampler are stubs, two SIDs, JTAG master off. Turbo has no switch and stays in |
-| D4: VRAM in the DDR2 on the engine's client | The same |
-| D5: picture path B or C, A is out | Path A: the scaler's ring holds RGB565 (16 block RAM tiles) |
-| D6: turbo first | A window access holds the CPU with RDY; turbo and the windows are not used together |
-| P9: own app | None. Without `trx_dbg` the trx64u application's menu does not open, so these builds are for the reports only |
+- **Built:** `tools/sdk_core_app.sh` with `trx64-sdk-0.6.0.tar.gz` (release `sdk-0.6.0-3624ec20` of the builds
+  repository, sha256 `a9ccedcf...`) in the image of `ci/build/Dockerfile` (xPack GCC 11.3.0) links `c64vicx.app`:
+  1,490,900 bytes, "link map checked". `tools/descrec.py compile` makes record 6 (59,550 bytes).
+  `tools/pack_large_cor.sh` packs and `cor_pack.py check` reads the bundle back; every operation, state and binding
+  the record names is in `app/ops.txt`. Heap: 7,995,392 bytes left behind the image.
+- **Built, clean:** `tools/check_public_tree.py --files` over every file here; `tools/rtl_check.py lint-src app/lib`
+  ("no literal I/O address in 33 file(s)").
+- **Built, red:** `tools/toml_a_list.py check c64vicx`: 22 differences. The list compare does not follow `trx_io.v`'s
+  page decode into `trx_sys.v`, `trx_engine.v` and `trx_dbg.v`; TRX64-Ultimate checked this TOML A with
+  `rtl_check.py` instead (its U18 section 5). Step 4 of the matrix would be red for this core as it stands.
+- **Not built:** tests (`app/tests`), an emulator profile (`app/ue2emu.toml`), a menu simulator run, the `ux-review`
+  of the changed menu. `app/ops.txt` is TRX64-Ultimate's measured list minus the cut names, not a measurement of this app.
+- **Not run:** anything. The menu's stop of the machine goes through the gate of `trx_sys.v` (`[freeze]` of the
+  description), which the debugger cut does not touch (read: `c64_core.v` `run`, `top.v` `c64_halt_req`); the first
+  start on a board has to show it.
+- **Not there:** a VIC-X settings group and "VIC-X off" (T263 Q11). The gateware has no register that turns VIC-X off, so the
+  app has nothing to switch; it needs a bit in the gateware first. A tile of its own (`logo/icon.rgb565`): the host shows
+  the short title `VICX`.
 
-## Results
+## The gateware
 
-See `mono/reports/README.md`.
+`mono/core.toml` names the variant: sprites 64/16, two reDIP SIDs, and the cut list
+`engine streams sampler overlay cartmodels wifi dbg sockaud drvdbg`. `mono/reports/README.md` has every run.
+
+- **Built:** `mono/build.sh` with that variant (Vivado 2026.2 on Windows) places, routes and writes a bitstream: 29,170 LUT
+  (89.48 %), 71 of 75 block RAM tiles, worst setup slack +0.074 ns on the first placement pass, hold +0.025 ns, no unrouted
+  net (`mono/reports/vicx_dbg/`).
+- **Built:** `dbg` in place of `dbgslim` gives back 271 routed LUT (302 after synthesis) and no block RAM. The reduced
+  debugger was there only because the trx64u application sets the CPU's address through it; this core's app does not
+  (a load to an address starts with a typed SYS instead).
+- **Built:** `mono/pack.sh` packs that bitstream and the app as `dist/c64vicx.cor` (3,341,932 bytes, kind `large`, id
+  `c64vicx`, name "C64 with VIC-X", short `VICX`, version 0.1.0); `cor_pack.py check` reads it back.
+- **Read, not run:** the bundle should start from the host the board has (0.2.1): it is a large `.cor` of format 2 as
+  `c64scpu.cor` and `trx64u.cor` are, and the hand-over page the app reads is version 1 with a rule that lets an older
+  host's page pass (`docs/contracts/trx64u-firmware-handover.md`). Only a start on the board shows it.
+- **Not run:** the VIC-X conformance tests and demos on this bitstream. The same VIC-X glue passed them on 2026-11-27 in
+  the `dbgslim` build under the trx64u application.
+- **Known gap:** `trx_io.v`'s CAPS byte is a constant and still names the debug and engine pages that are stubs here.
+- **Not measured:** Vivado 2024.1, the pipeline's version.
+
+## Gateware: an import, not a copy
+
+T263 D3 and D7 describe a copy: the core's own host files as `cores/c64scpu/mono/host`, and `c64_basic` at a pinned
+commit. This folder keeps the C64 as an import (a pinned commit of TRX64-Ultimate plus three patches) for now, because:
+
+- **The size of a copy.** `c64_basic` at the pinned commit reads 644 files of `cores/`, `designs/`, `vendor/` and
+  `constraints/` of TRX64-Ultimate. `cores/c64scpu/mono` copies only the host files (64) because its C64 is this
+  repository's `cores/c64u` and `vendor/icepi`; the trx64 C64 with ring-era `trx_io`, `trx_sys` and `dma_win` is not in
+  this repository in any form (T263 1.3.2), so a copy brings all of it.
+- **What cannot be checked here.** A copy has to build with `mono/build_mono.tcl` in the `vivado-env` container
+  (Vivado 2024.1) against this repository's `vendor/gideon` and `vendor/icepi`, whose versions differ from
+  TRX64-Ultimate's. This machine has Vivado 2026.2 and no such container; a copy made here would be untested in the flow
+  it is made for.
+- **The clean-room rule.** The imported tree holds Gideon's VHDL as files nobody here opens; copying it in by hand means
+  choosing files out of it.
+- **Renewal.** A later trx64 fix arrives by changing `mono/FROM` and applying the patches again.
+
+The price: no pipeline stage can build the bitstream (no `mono/build_mono.tcl`, no `mono/host`), there is no cache key,
+and `tools/toml_a_list.py` reads the RTL only where `mono/import.sh` has run. Becoming a copy is the step that puts the
+core into the matrix; it is the maintainer's flow and wants his decision on which tree the standard blocks come from.
 
 ## To repeat
 
     cores/c64vicx/mono/import.sh <a TRX64-Ultimate clone>
-    cores/c64vicx/mono/build.sh build_t263_full --sprites 128/32
-    cores/c64vicx/mono/build.sh build_t263_s64  --sprites 64/16
+    cores/c64vicx/mono/build.sh build_vicx --bit
+    cores/c64vicx/mono/pack.sh <trx64-sdk-0.6.0.tar.gz> cores/c64vicx/mono/work/designs/c64_basic/build_vicx/c64_basic.bit
 
-Vivado 2026.2 on Windows was used, not the 2024.1 container of this repository's CI.
+`build.sh` runs the copy's own `run_vivado.sh` (Vivado on Windows; `$VIVADO`, `$THREADS`, `$TRX_CACHE`). Two builds at
+the same time need a cache folder each. `pack.sh` needs `python3`, and `riscv32-unknown-elf-gcc` or `TRX_BUILD_IMAGE`.
+The bundle goes to `<medium>/cores/c64vicx.cor`; the ROMs the person supplies go to `<medium>/cores/c64vicx/roms/`.

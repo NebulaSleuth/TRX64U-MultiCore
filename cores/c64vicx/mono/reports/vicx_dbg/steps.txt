@@ -1,0 +1,17 @@
+=== VIC-X build: cut {engine streams sampler overlay cartmodels wifi dbg sockaud drvdbg}
+=== VIC-X sprites: 64 entries, 16 on a line
+=== SID: reDIP
+=== JTAG debug: off (TRX_FEATURES without jtag)
+=== T29: cpu_rdy paths to clk2x timed with two clk2x periods
+  Number of Failed Nets               = 53016
+  Number of Unrouted Nets             = 53016
+  Number of Failed Nets               = 0
+  Number of Unrouted Nets             = 0
+  Number of Failed Nets               = 221
+  Number of Unrouted Nets             = 55
+  Number of Failed Nets               = 0
+  Number of Unrouted Nets             = 0
+route_design completed successfully
+=== impl pass 1 (ExtraTimingOpt): WNS 0.074 ns
+=== bitstream: build_vicx_dbg/c64_basic.bit
+=== done

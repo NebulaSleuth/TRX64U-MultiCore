@@ -36,13 +36,41 @@ No run reached routing, so there is no routed LUT count and no slack to report.
 
 At 64/16 the sprite engine is 1,814 LUT and 2 RAMB36, and VIC-X 8,251 LUT and 5 RAMB36 (`t263_s64`).
 
-## What does fit, for comparison
+## The build that fits: `vicx_dbg` (2026-11-28)
 
-The same sources with a longer cut list route and run on a Commodore 64 Ultimate: 29,438 LUT (90.3 %), 71 tiles,
-worst setup slack +0.008 ns on the second placement pass. That build has 64/16 sprites and cuts, beyond the list
-above: the cartridge model's EEPROM and flash (no GMod2 save, no EasyFlash write), the WiFi module's UART, the SID
-sockets' audio. It keeps a reduced `trx_dbg` (pause, run and the steps), which the trx64u application needs for its
-menu; a core with its own app would not. Its reports are not in this repository.
+The variant of `mono/core.toml`, which `mono/build.sh` builds by default: sprites 64/16, two reDIP SIDs, JTAG debug master off,
+`TRX_CUT="engine streams sampler overlay cartmodels wifi dbg sockaud drvdbg"`. Beyond T263's list it cuts the menu overlay, the
+cartridge model's EEPROM and flash (no GMod2 save, no EasyFlash write), the WiFi module's UART and the SID sockets' audio. The
+sources are `bd6e682` plus the three patches (the identity `VICX` among them). Vivado 2026.2 on Windows, bitstream written.
+
+| | Routed | Of the device | Source |
+|---|---|---|---|
+| LUT | 29,170 | 89.48 % | `vicx_dbg/utilization.rpt` |
+| Registers | 26,604 | 40.80 % | the same |
+| Block RAM tiles | 71 | 94.67 % | the same |
+| DSP | 21 | 17.50 % | the same |
+| Worst setup slack | +0.074 ns | first placement pass | `vicx_dbg/timing_summary.txt`, `vicx_dbg/steps.txt` |
+| Worst hold slack | +0.025 ns | | the same |
+| Unrouted or failed nets | 0 | | `vicx_dbg/steps.txt` |
+
+Above T263 S10's budget (27,710 LUT, 85 %); the maintainer, on issue 149, 2026-11-28: the budget is a rule of thumb, a core that
+builds in Vivado is fine.
+
+### `dbg` against `dbgslim`
+
+The same build with `dbgslim` in place of `dbg` (a reduced `trx_dbg` with pause, run and the steps: what the trx64u application
+needs, because it sets the CPU's address through that block) was built on 2026-11-27 from the same sources without patch 0003,
+which changes four constants. Its reports are not in this repository.
+
+| | `dbgslim` | `dbg` | Gives back |
+|---|---|---|---|
+| LUT after synthesis | 30,827 | 30,525 | 302 |
+| LUT routed | 29,441 (90.31 %) | 29,170 (89.48 %) | 271 |
+| Block RAM tiles | 71 | 71 | 0 |
+| Worst setup slack | +0.011 ns (first pass) | +0.074 ns (first pass) | |
+
+So the debugger's last 605 LUT (the slim block after synthesis) come to 271 routed LUT and no block RAM; the slack difference is
+within what placement moves from run to run. The core's own app does not use the block (`app/lib/PROVENANCE.md`).
 
 ## What this does not show
 
