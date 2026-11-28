@@ -20,6 +20,7 @@ or **read** (taken from the code or a document, not tried). The section "On the 
 | `mono/build.sh` | Runs the flat build of `mono/work/designs/c64_basic` |
 | `mono/pack.sh` | Links the app from an SDK package and packs `c64vicx.cor` |
 | `mono/reports/` | The Vivado runs' results and reports |
+| `logo/` | The tile of the host's boot menu: `make_icon.py` draws `logo-32.png` and `icon.rgb565` (32 x 32), which `tools/pack_large_cor.sh` takes by itself |
 | `app/sdk.toml` | TOML B: what the app is linked from |
 | `app/gateware.toml` | TOML A: the registers of the bitstream, identity `VICX` |
 | `app/desc.core.toml`, `app/desc.toml` | The core's description (record 6 of the `.cor`): the descriptor's data, and the generated join with the menu |
@@ -48,8 +49,7 @@ blocks this bitstream leaves out (streams, sampler, WiFi).
 - **Run:** see "On the board". The menu's stop of the machine goes through the gate of `trx_sys.v` (`[freeze]` of the
   description), which the debugger cut does not touch.
 - **Not there:** a VIC-X settings group and "VIC-X off" (T263 Q11). The gateware has no register that turns VIC-X off, so the
-  app has nothing to switch; it needs a bit in the gateware first. A tile of its own (`logo/icon.rgb565`): the host shows
-  the short title `VICX`.
+  app has nothing to switch; it needs a bit in the gateware first.
 
 ## The gateware
 
