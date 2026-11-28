@@ -96,7 +96,10 @@ blocks this bitstream leaves out (streams, sampler, WiFi).
   | `timewarrior` | looks right (16 MB REU image) |
 
 - **Run:** the menu opened from the keyboard stops the machine too (the state read "Frozen" while it was open).
-- **Not run:** a drive and a disk image, a cartridge, the menu's pages one by one, a save of the settings.
+- **Run:** a real 1541 on the IEC port, the built-in drive moved to device 9 in the menu: a commercial game loads from
+  device 8 and runs (seen by the core's author).
+- **Not run:** the built-in drive with a disk image, a save to disk, a cartridge, the menu's pages one by one, a save of the
+  settings.
 - **Seen on the way, not this core's:** coreapp's crash guard keeps one counter for all cores (`lib_attempt` in the host's
   `boot.cfg`) and clears it only when a start finishes. A start that stops at missing ROM files leaves it set; the next start
   of a C64 core then skips its libraries, has no `c64.put_basic`, stops at the ROM files too and leaves it set again. It had to be
