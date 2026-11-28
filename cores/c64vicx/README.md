@@ -5,7 +5,7 @@ from the SDK package, and the scripts that build its bitstream and pack `c64vicx
 (`mono/core.toml`: `pipeline = false`); the section "Gateware: an import, not a copy" says why.
 
 Every statement below is marked **built** (made here, the output read), **run** (started on a board or in an emulator)
-or **read** (taken from the code or a document, not tried). Nothing here has been run yet.
+or **read** (taken from the code or a document, not tried). The section "On the board" has what was run.
 
 ## What is here
 
@@ -45,9 +45,8 @@ blocks this bitstream leaves out (streams, sampler, WiFi).
   `rtl_check.py` instead (its U18 section 5). Step 4 of the matrix would be red for this core as it stands.
 - **Not built:** tests (`app/tests`), an emulator profile (`app/ue2emu.toml`), a menu simulator run, the `ux-review`
   of the changed menu. `app/ops.txt` is TRX64-Ultimate's measured list minus the cut names, not a measurement of this app.
-- **Not run:** anything. The menu's stop of the machine goes through the gate of `trx_sys.v` (`[freeze]` of the
-  description), which the debugger cut does not touch (read: `c64_core.v` `run`, `top.v` `c64_halt_req`); the first
-  start on a board has to show it.
+- **Run:** see "On the board". The menu's stop of the machine goes through the gate of `trx_sys.v` (`[freeze]` of the
+  description), which the debugger cut does not touch.
 - **Not there:** a VIC-X settings group and "VIC-X off" (T263 Q11). The gateware has no register that turns VIC-X off, so the
   app has nothing to switch; it needs a bit in the gateware first. A tile of its own (`logo/icon.rgb565`): the host shows
   the short title `VICX`.
@@ -65,13 +64,28 @@ blocks this bitstream leaves out (streams, sampler, WiFi).
   (a load to an address starts with a typed SYS instead).
 - **Built:** `mono/pack.sh` packs that bitstream and the app as `dist/c64vicx.cor` (3,341,932 bytes, kind `large`, id
   `c64vicx`, name "C64 with VIC-X", short `VICX`, version 0.1.0); `cor_pack.py check` reads it back.
-- **Read, not run:** the bundle should start from the host the board has (0.2.1): it is a large `.cor` of format 2 as
-  `c64scpu.cor` and `trx64u.cor` are, and the hand-over page the app reads is version 1 with a rule that lets an older
-  host's page pass (`docs/contracts/trx64u-firmware-handover.md`). Only a start on the board shows it.
-- **Not run:** the VIC-X conformance tests and demos on this bitstream. The same VIC-X glue passed them on 2026-11-27 in
-  the `dbgslim` build under the trx64u application.
+- **Run:** host 0.2.1 starts the bundle, and the conformance tests pass on this bitstream (see "On the board").
 - **Known gap:** `trx_io.v`'s CAPS byte is a constant and still names the debug and engine pages that are stubs here.
 - **Not measured:** Vivado 2024.1, the pipeline's version.
+
+## On the board (run, 2026-11-28)
+
+`dist/c64vicx.cor` of the build above (sha256 `b84d35eb...687741`), copied to `/SD/cores/c64vicx.cor`, the four ROM files in
+`/SD/cores/c64vicx/roms/`, added in the host's F3 browser and started from the boot menu. Host 0.2.1.
+
+- **Run:** the host starts the bundle; the app answers `/v1/info` as "C64 with VIC-X", app `0.2.1-dev+3624ec20`, 166 operations
+  and 122 states (the library registered). The ROMs load and the C64 is at BASIC's `READY.`.
+- **Run:** the menu stops the machine with the debugger cut (`dbg`): the jiffy clock at `$A0` counts 62 in a second with the menu
+  closed, 0 with it open, 61 after it closes. No `dbgslim` build is needed for that.
+- **Run:** the VIC-X conformance tests (`run_vicx_tests.py` of the port's repository): 34 of 35 pass. t27_windows and t28_dma
+  pass with the REU on and 16 MB (they fail with the defaults, REU off and 2 MB: XRAM is the REU's memory). t02_stock_unlock
+  fails with 02 as in every build so far: it is the test for VIC-X switched off, and this build has no switch.
+- **Not run:** the demos, a drive and a disk image, a cartridge, sound, the menu's pages one by one, the picture on HDMI
+  looked at by a person, a save of the settings.
+- **Seen on the way, not this core's:** coreapp's crash guard keeps one counter for all cores (`lib_attempt` in the host's
+  `boot.cfg`) and clears it only when a start finishes. A start that stops at missing ROM files leaves it set; the next start
+  of a C64 core then skips its libraries, has no `c64.put_basic`, stops at the ROM files too and leaves it set again. It had to be
+  cleared by hand in the file.
 
 ## Gateware: an import, not a copy
 
