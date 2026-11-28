@@ -102,6 +102,14 @@ blocks this bitstream leaves out (streams, sampler, WiFi).
   of a C64 core then skips its libraries, has no `c64.put_basic`, stops at the ROM files too and leaves it set again. It had to be
   cleared by hand in the file.
 
+## Decided (the core's author, 2026-11-28)
+
+- **A self-managed core.** The bundle is built and released by its author, not by the pipeline (the maintainer on issue 149:
+  "You can manage the core yourself also"). The gateware stays the import described below.
+- **VIC-X BASIC comes later, installed by the app.** Once VIC-X BASIC exists (and the v2 hardware work is finished), the core's
+  app gets a menu entry that writes the image to `$C000` and sets BASIC's vectors, from a file in the core's folder: no change
+  to the bitstream. The built-in install of the VIC-X spec (`$42` to `$D06F`) is v2 hardware and not planned for this build.
+
 ## Gateware: an import, not a copy
 
 T263 D3 and D7 describe a copy: the core's own host files as `cores/c64scpu/mono/host`, and `c64_basic` at a pinned
