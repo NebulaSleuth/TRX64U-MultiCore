@@ -17,14 +17,18 @@ or **read** (taken from the code or a document, not tried). The section "On the 
 | `mono/patches/0001-vicx-port.patch` | VIC-X and its glue: bus, the VIC-II's pixel flags, VRAM in the DDR2, XRAM on the REU's memory, XRAM windows, the picture path, and stubs for the blocks that can be cut |
 | `mono/patches/0002-sprite-sizes-switch.patch` | `TRX_VICX_SPR`: 64/16 or 128/32 sprites as a build switch |
 | `mono/patches/0003-core-identity.patch` | The identity word reads `VICX`, not `TRX2` |
-| `mono/build.sh` | Runs the flat build of `mono/work/designs/c64_basic` |
-| `mono/pack.sh` | Links the app from an SDK package and packs `c64vicx.cor` |
+| `mono/patches/0004-eth-capability-switch.patch` | `TRX_ETH_CAP=0`: the Ethernet capability bit reads 0 in a build without the MAC (a switch, off by default) |
+| `mono/variant.sh` | The variants `eth` (default) and `wifi`: cut list, bundle file name, suffix of name and version |
+| `mono/build.sh` | Runs the flat build of `mono/work/designs/c64_basic`, `--variant` picks the cut list |
+| `mono/pack.sh` | Links the app from an SDK package and packs `c64vicx.cor`, or with `--variant wifi` `c64vicx-wifi.cor` |
 | `mono/reports/` | The Vivado runs' results and reports |
 | `logo/` | The tile of the host's boot menu: `make_icon.py` draws `logo-32.png` and `icon.rgb565` (32 x 32), which `tools/pack_large_cor.sh` takes by itself |
 | `app/sdk.toml` | TOML B: what the app is linked from |
 | `app/gateware.toml` | TOML A: the registers of the bitstream, identity `VICX` |
 | `app/desc.core.toml`, `app/desc.toml` | The core's description (record 6 of the `.cor`): the descriptor's data, and the generated join with the menu |
 | `app/cut_menu.py` | Makes `desc.toml` and `ops.txt` from TRX64-Ultimate's menu and operation list |
+| `app/regen.sh` | Runs `cut_menu.py` for every variant from a TRX64-Ultimate clone |
+| `app/variant/wifi/desc.toml` | The wifi variant's description (generated): what replaces `app/desc.toml` in its bundle |
 | `app/lib/` | The library `c64vicx`, the core's code, and the UCI library; `app/lib/PROVENANCE.md` says where each file is from and what changed |
 
 ## The app (built)
@@ -123,7 +127,7 @@ blocks this bitstream leaves out (streams, sampler, WiFi).
 ## Gateware: an import, not a copy
 
 T263 D3 and D7 describe a copy: the core's own host files as `cores/c64scpu/mono/host`, and `c64_basic` at a pinned
-commit. This folder keeps the C64 as an import (a pinned commit of TRX64-Ultimate plus three patches) for now, because:
+commit. This folder keeps the C64 as an import (a pinned commit of TRX64-Ultimate plus four patches) for now, because:
 
 - **The size of a copy.** `c64_basic` at the pinned commit reads 644 files of `cores/`, `designs/`, `vendor/` and
   `constraints/` of TRX64-Ultimate. `cores/c64scpu/mono` copies only the host files (64) because its C64 is this
@@ -147,6 +151,7 @@ core into the matrix; it is the maintainer's flow and wants his decision on whic
     cores/c64vicx/mono/build.sh build_vicx --bit
     cores/c64vicx/mono/pack.sh <trx64-sdk-0.6.0.tar.gz> cores/c64vicx/mono/work/designs/c64_basic/build_vicx/c64_basic.bit
 
+The WiFi bundle is the same three steps with `--variant wifi` in `build.sh` and `pack.sh` (section "The WiFi variant").
 `build.sh` runs the copy's own `run_vivado.sh` (Vivado on Windows; `$VIVADO`, `$THREADS`, `$TRX_CACHE`). Two builds at
 the same time need a cache folder each. `pack.sh` needs `python3`, and `riscv32-unknown-elf-gcc` or `TRX_BUILD_IMAGE`.
 The bundle goes to `<medium>/cores/c64vicx.cor`; the ROMs the person supplies go to `<medium>/cores/c64vicx/roms/`.
