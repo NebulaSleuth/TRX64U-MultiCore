@@ -6,7 +6,8 @@
 #   eth   (default) the Ethernet port, no WiFi: the WiFi module's UART is cut. Bundle c64vicx.cor, the name and version of core.toml.
 #   wifi  the WiFi module, no Ethernet: the Ethernet MAC is cut. Bundle c64vicx-wifi.cor.
 #
-# Both carry the core id c64vicx and the folder c64vicx, so the ROM files and the settings on the medium are one set for both.
+# Both carry the core id c64vicx. The core's folder on the medium is the bundle's file name without .cor (the base makes it from the
+# path of the .cor, not from the description): cores/c64vicx/ and cores/c64vicx-wifi/, each with its own ROM files, settings and token.
 # The eth variant's name is that of core.toml and ../app/desc.core.toml. Another variant's name stands here and nowhere else (V_NAME):
 # pack.sh writes it into the manifest and ../app/regen.sh into the variant's description; the two must be equal or the application
 # does not start the machine. V_ICON is the variant's tile of the host's boot menu (../logo/).

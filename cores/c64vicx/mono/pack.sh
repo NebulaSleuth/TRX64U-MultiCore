@@ -7,8 +7,8 @@
 #
 # --variant (mono/variant.sh; default eth) says which bundle: eth packs c64vicx.cor, wifi packs c64vicx-wifi.cor from the bitstream of
 # mono/build.sh --variant wifi. The app is the same image for both; a variant's bundle differs in its bitstream, its name and version
-# and its tile (mono/variant.sh) and its description (app/variant/<name>/desc.toml, made by app/regen.sh). The core id and the core's
-# folder on the medium are c64vicx for both.
+# and its tile (mono/variant.sh) and its description (app/variant/<name>/desc.toml, made by app/regen.sh). The core id is c64vicx for both; the
+# core's folder on the medium follows the bundle's file name (cores/c64vicx/, cores/c64vicx-wifi/).
 # <c64_basic.bit> is the bitstream of mono/build.sh --bit (mono/work/designs/c64_basic/<build name>/c64_basic.bit). Default out dir: dist/.
 # The link needs riscv32-unknown-elf-gcc. Where it is missing and TRX_BUILD_IMAGE names a container image that has it (the image of
 # ci/build/Dockerfile: docker build --build-context codehash=ci -t <name> ci/build), the link runs in that image with docker; the pack

@@ -75,7 +75,7 @@ blocks this bitstream leaves out (streams, sampler, WiFi).
 ## The WiFi variant
 
 One tree builds two bundles (`mono/variant.sh`): `eth`, the default and everything above, and `wifi`: the WiFi module in, the
-Ethernet MAC out. Nothing of this section has been on a board.
+Ethernet MAC out. "On the board" below has what was run.
 
     cores/c64vicx/mono/build.sh build_vicx_wifi --variant wifi --bit
     cores/c64vicx/mono/pack.sh --variant wifi <trx64-sdk-0.6.0.tar.gz> cores/c64vicx/mono/work/designs/c64_basic/build_vicx_wifi/c64_basic.bit
@@ -89,7 +89,8 @@ What a variant changes, and what it does not:
 | Name, version | "C64 with VIC-X (Ethernet)", 0.1.0 | "C64 with VIC-X (WiFi)", 0.1.0-wifi |
 | Tile | `logo/icon.rgb565` | `logo/icon-wifi.rgb565` |
 | Description | `app/desc.toml` | `app/variant/wifi/desc.toml` |
-| Core id, folder on the medium, settings store | `c64vicx`, `c64vicx`, "C64 VIC-X Settings" | the same |
+| Core id | `c64vicx` | the same |
+| Folder on the medium (ROM files, settings, token) | `cores/c64vicx/` | `cores/c64vicx-wifi/` |
 | App image, `app/ops.txt`, `app/lib/setlists.h` | | the same files |
 
 - **Built:** the bitstream places and routes with timing met on the third placement pass (ExtraNetDelay_high; the first two fail
@@ -116,16 +117,32 @@ What a variant changes, and what it does not:
   would not run. That is a matter for the SDK's base; with it changed, `--eth-cap 0` is the cleaner build.
 - **Read, a consequence:** the PHY's management lines are outside the cut MAC, so with a cable in the socket the application sees
   a link, brings the wired interface up and asks for an address it can never get. Use this build without an Ethernet cable.
-- **Not run:** everything on a board: the start from the host, WiFi itself (no VIC-X build has had it tested), the menu's Network
-  page with the group "WiFi" first, the settings.
-- **Not known, the shared folder:** both bundles use the folder `c64vicx`, so the ROM files and the UI token are one set. The
-  settings file is shared too, and the wifi menu has five keys fewer ("Use DHCP" and the four static values). Whether a save from
-  the wifi bundle keeps or drops the Ethernet bundle's values of those keys is not read to the end and not tried; the worst case
-  is that they are back at their defaults. Whether the host's boot menu is content with two bundles of one id is not tried either
-  (it showed three bundles of one name on 2026-11-28). If either turns out badly, the cure is a folder and store of its own in
-  `app/variant/wifi/desc.toml`, at the price of a second set of ROM files.
+- **Run, and not as first written here:** the two bundles do not share a folder. The base makes the core's folder from the path
+  of the `.cor` (`coreapp/src/corefolder.cc`), not from the description's `folder`: the WiFi bundle reads its ROM files from
+  `cores/c64vicx-wifi/roms/` and keeps its own settings (`c64vicx-wifi.cfg`) and its own token there. So each bundle wants its own
+  set of ROM files, and neither touches the other's settings.
 
-## On the board (run, 2026-11-28)
+### On the board (run, 2026-11-28)
+
+`dist/c64vicx-wifi.cor` of the build above (sha256 `0c862b7e...4475610`), copied to `/SD/cores/c64vicx-wifi.cor` over FTP while the
+host was on WiFi, added in the host's F3 browser by the core's author and started with the host's `/v1/boot`. Host 0.2.1, no
+Ethernet cable, the ROM files in `/SD/cores/c64vicx-wifi/roms/`. Everything below went over WiFi.
+
+- **Run:** the host lists "C64 with VIC-X (Ethernet)" and "C64 with VIC-X (WiFi)" side by side, both with the id `c64vicx`, and
+  starts the WiFi one: "Reading the settings", "ROM files, then the core", then the app answers `/v1/info` as
+  "C64 with VIC-X (WiFi)", app `0.2.1-dev+3624ec20`, 166 operations and 122 states. The C64 is at BASIC's `READY.`.
+- **Run:** the WiFi is up under the core at the address the host had: `wifi.state` "Link up", `wifi.onoff` "On", a network name
+  and an address in `wifi.ssid` and `wifi.ip`. The REST service, the UI service's grant and FTP answer.
+- **Run:** the wired interface is there without a link, as read above: `net.eth_status` "No link", `net.eth_ip` "-".
+- **Run:** the VIC-X conformance tests, 33 programs: 30 pass with the defaults, 32 with the REU on and 16 MB (t27_windows and
+  t28_dma need it, as on the Ethernet build). t02_stock_unlock fails with 02 as in every build: no "VIC-X off" switch. One request
+  of the first run got no answer in time and was repeated; an earlier run of the unchanged test script stopped at such a timeout.
+- **Seen:** the two REU settings set over REST were written to the bundle's settings file.
+- **Not run:** the nine demos, a drive on the IEC port, a cartridge, the menu on the screen (the Network page with the group
+  "WiFi"), the settings of the Services group and what `net.fx` does with them, a long transfer, the radio's switch, a start with
+  an Ethernet cable in the socket.
+
+## On the board: the Ethernet bundle (run, 2026-11-28)
 
 `dist/c64vicx.cor` of the build above (sha256 `b84d35eb...687741`), copied to `/SD/cores/c64vicx.cor`, the four ROM files in
 `/SD/cores/c64vicx/roms/`, added in the host's F3 browser and started from the boot menu. Host 0.2.1.
