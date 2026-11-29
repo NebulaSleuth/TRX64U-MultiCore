@@ -17,14 +17,18 @@ or **read** (taken from the code or a document, not tried). The section "On the 
 | `mono/patches/0001-vicx-port.patch` | VIC-X and its glue: bus, the VIC-II's pixel flags, VRAM in the DDR2, XRAM on the REU's memory, XRAM windows, the picture path, and stubs for the blocks that can be cut |
 | `mono/patches/0002-sprite-sizes-switch.patch` | `TRX_VICX_SPR`: 64/16 or 128/32 sprites as a build switch |
 | `mono/patches/0003-core-identity.patch` | The identity word reads `VICX`, not `TRX2` |
-| `mono/build.sh` | Runs the flat build of `mono/work/designs/c64_basic` |
-| `mono/pack.sh` | Links the app from an SDK package and packs `c64vicx.cor` |
+| `mono/patches/0004-eth-capability-switch.patch` | `TRX_ETH_CAP=0`: the Ethernet capability bit reads 0 in a build without the MAC (a switch, off by default) |
+| `mono/variant.sh` | The variants `eth` (default) and `wifi`: cut list, bundle file name, suffix of name and version |
+| `mono/build.sh` | Runs the flat build of `mono/work/designs/c64_basic`, `--variant` picks the cut list |
+| `mono/pack.sh` | Links the app from an SDK package and packs `c64vicx.cor`, or with `--variant wifi` `c64vicx-wifi.cor` |
 | `mono/reports/` | The Vivado runs' results and reports |
 | `logo/` | The tile of the host's boot menu: `make_icon.py` draws `logo-32.png` and `icon.rgb565` (32 x 32), which `tools/pack_large_cor.sh` takes by itself; `make_icon.py wifi` draws the WiFi build's tile (`logo-wifi-32.png`, `icon-wifi.rgb565`: a radio fan in the corner), passed with `--icon` |
 | `app/sdk.toml` | TOML B: what the app is linked from |
 | `app/gateware.toml` | TOML A: the registers of the bitstream, identity `VICX` |
 | `app/desc.core.toml`, `app/desc.toml` | The core's description (record 6 of the `.cor`): the descriptor's data, and the generated join with the menu |
 | `app/cut_menu.py` | Makes `desc.toml` and `ops.txt` from TRX64-Ultimate's menu and operation list |
+| `app/regen.sh` | Runs `cut_menu.py` for every variant from a TRX64-Ultimate clone |
+| `app/variant/wifi/desc.toml` | The wifi variant's description (generated): what replaces `app/desc.toml` in its bundle |
 | `app/lib/` | The library `c64vicx`, the core's code, and the UCI library; `app/lib/PROVENANCE.md` says where each file is from and what changed |
 
 ## The app (built)
@@ -68,7 +72,88 @@ blocks this bitstream leaves out (streams, sampler, WiFi).
 - **Known gap:** `trx_io.v`'s CAPS byte is a constant and still names the debug and engine pages that are stubs here.
 - **Not measured:** Vivado 2024.1, the pipeline's version.
 
-## On the board (run, 2026-11-28)
+## The WiFi variant
+
+One tree builds two bundles (`mono/variant.sh`): `eth`, the default and everything above, and `wifi`: the WiFi module in, the
+Ethernet MAC out. "On the board" below has what was run.
+
+    cores/c64vicx/mono/build.sh build_vicx_wifi --variant wifi --bit
+    cores/c64vicx/mono/pack.sh --variant wifi <trx64-sdk-0.6.0.tar.gz> cores/c64vicx/mono/work/designs/c64_basic/build_vicx_wifi/c64_basic.bit
+
+What a variant changes, and what it does not:
+
+| | `eth` | `wifi` |
+|---|---|---|
+| Cut list (`TRX_CUT`) | `... wifi dbg sockaud drvdbg` | `... eth dbg sockaud drvdbg` |
+| Bundle | `c64vicx.cor` | `c64vicx-wifi.cor` |
+| Name, version | "C64 with VIC-X (Ethernet)", 0.1.0 | "C64 with VIC-X (WiFi)", 0.1.0-wifi |
+| Tile | `logo/icon.rgb565` | `logo/icon-wifi.rgb565` |
+| Description | `app/desc.toml` | `app/variant/wifi/desc.toml` |
+| Core id | `c64vicx` | the same |
+| Folder on the medium (ROM files, settings, token) | `cores/c64vicx/` | `cores/c64vicx-wifi/` |
+| App image, `app/ops.txt`, `app/lib/setlists.h` | | the same files |
+
+- **Built:** the bitstream places and routes with timing met on the third placement pass (ExtraNetDelay_high; the first two fail
+  with -0.389 ns and -0.706 ns): 29,029 LUT (89.05 %; `mono/reports/vicx_wifi/utilization.rpt`, "Slice LUTs"), 70.5 of 75 block
+  RAM tiles ("Block RAM Tile"), worst setup slack +0.110 ns and hold +0.044 ns (`mono/reports/vicx_wifi/timing_summary.txt`), no
+  unrouted net (`mono/reports/vicx_wifi/steps.txt`).
+- **Built:** `mono/pack.sh --variant wifi` packs `dist/c64vicx-wifi.cor`: 3,357,491 bytes, kind `large`, id `c64vicx`, name
+  "C64 with VIC-X (WiFi)", short `VICX`, version 0.1.0-wifi, the WiFi tile; `cor_pack.py check` reads it back. Its record 6 is 57,509
+  bytes. The app in it is byte for byte the Ethernet bundle's (1,490,900 bytes, the same sha256).
+- **Built:** `app/regen.sh` makes `app/desc.toml` and `app/ops.txt` again without a changed byte, and the wifi description beside
+  them. That description has the three Wi-Fi rows of TRX64-Ultimate's menu (status, network, address) in place of the two Ethernet
+  rows, and no group "Ethernet" (DHCP and the static address of the wired interface).
+- **Read:** the name is in the description as well as in the manifest because the application starts the machine only when the
+  two are equal (`coreapp/src/start.cc`, `bundle_names`; this description has no `core_id`, so the name decides).
+- **Read:** the WiFi needs nothing from this core's menu. The network and its password are the host's WiFi page; the address
+  settings are the host's too, read by the base at its start (`coreapp/src/hostwifi.cc`); the row "WiFi" on the System page
+  (`coreapp/src/menutree.cc`) switches the radio.
+- **Read, and why the Ethernet capability bit stays set:** `TRX_CUT eth` alone leaves CAPAB_ETH_RMII at 1, so the application
+  makes its Ethernet interface on a MAC that is a stub: it never sends or receives. Patch 0004 can set the bit to 0
+  (`build.sh --eth-cap 0`), and then Gideon's RMII driver makes no interface (`rmii_interface.cc`). This build does not, because
+  the "Ethernet Settings" store goes with the interface and the base's `net.fx` returns when that store is missing
+  (`coreapp/src/netops.cc`, `fx_net`): the host name, the network password, the services' switches and the time settings would
+  not reach the stack, and `netsvc_apply` (the REST password and switch, the ident service, the DMA service on TCP 64, syslog)
+  would not run. That is a matter for the SDK's base; with it changed, `--eth-cap 0` is the cleaner build.
+- **Read, a consequence:** the PHY's management lines are outside the cut MAC, so with a cable in the socket the application sees
+  a link, brings the wired interface up and asks for an address it can never get. Use this build without an Ethernet cable.
+- **Run, and not as first written here:** the two bundles do not share a folder. The base makes the core's folder from the path
+  of the `.cor` (`coreapp/src/corefolder.cc`), not from the description's `folder`: the WiFi bundle reads its ROM files from
+  `cores/c64vicx-wifi/roms/` and keeps its own settings (`c64vicx-wifi.cfg`) and its own token there. So each bundle wants its own
+  set of ROM files, and neither touches the other's settings.
+
+### On the board (run, 2026-11-28)
+
+`dist/c64vicx-wifi.cor` of the build above (sha256 `0c862b7e...4475610`), copied to `/SD/cores/c64vicx-wifi.cor` over FTP while the
+host was on WiFi, added in the host's F3 browser by the core's author and started with the host's `/v1/boot`. Host 0.2.1, no
+Ethernet cable, the ROM files in `/SD/cores/c64vicx-wifi/roms/`. Everything below went over WiFi.
+
+- **Run:** the host lists "C64 with VIC-X (Ethernet)" and "C64 with VIC-X (WiFi)" side by side, both with the id `c64vicx`, and
+  starts the WiFi one: "Reading the settings", "ROM files, then the core", then the app answers `/v1/info` as
+  "C64 with VIC-X (WiFi)", app `0.2.1-dev+3624ec20`, 166 operations and 122 states. The C64 is at BASIC's `READY.`.
+- **Run:** the WiFi is up under the core at the address the host had: `wifi.state` "Link up", `wifi.onoff` "On", a network name
+  and an address in `wifi.ssid` and `wifi.ip`. The REST service, the UI service's grant and FTP answer.
+- **Run:** the wired interface is there without a link, as read above: `net.eth_status` "No link", `net.eth_ip` "-".
+- **Run:** the VIC-X conformance tests, 33 programs: 30 pass with the defaults, 32 with the REU on and 16 MB (t27_windows and
+  t28_dma need it, as on the Ethernet build). t02_stock_unlock fails with 02 as in every build: no "VIC-X off" switch. One request
+  of the first run got no answer in time and was repeated; an earlier run of the unchanged test script stopped at such a timeout.
+- **Seen:** the two REU settings set over REST were written to the bundle's settings file.
+- **Run (2026-11-29):** the nine VIC-X demos, each started over WiFi from its REU image and PRG, the REU on with 16 MB, no
+  cartridge. Every REU image loads, every PRG starts and the machine stays "Running"; no request timed out. The demos' own
+  readouts, read from screen memory, are the Ethernet bundle's: `parallax` FPS 50 with a counting score, `bullets` 64 sprites
+  with a counting hit count, `bigworld` FPS 50, `wide` FPS 50, `blitter` FPS 32 in the expand scene. `gallery`, `sixteen`,
+  `desktop` and `timewarrior` have no text to read. The HDMI picture was not judged from here.
+- **Run (2026-11-29), by the core's author:** a real drive on the IEC port loads a game. Action Replay 6 (`.crt`) attached: its
+  fastload loads that game from the real drive, and the game runs.
+- **Run (2026-11-29), a fault not explained:** Action Replay 5 (`.crt`) attached, its fastload on, the same game from the same
+  real disk: the game's 89-block file stops after 27 blocks with the status "end of file" and no error. Read from the C64's
+  memory against a D64 of the disk: the 27 blocks of tracks 17 and 16 are right to the byte, the first block of track 15 never
+  arrives, and the two shorter files of the disk are whole. Tried once. Not tried: a second load, another long file, the D64 in
+  the built-in drive, the Ethernet bundle. So it is open whether this is the core's IEC timing, that cartridge image or the disk.
+- **Not run:** the menu on the screen (the Network page with the group "WiFi"), the settings of the Services group and what
+  `net.fx` does with them, a long transfer, the radio's switch, a start with an Ethernet cable in the socket.
+
+## On the board: the Ethernet bundle (run, 2026-11-28)
 
 `dist/c64vicx.cor` of the build above (sha256 `b84d35eb...687741`), copied to `/SD/cores/c64vicx.cor`, the four ROM files in
 `/SD/cores/c64vicx/roms/`, added in the host's F3 browser and started from the boot menu. Host 0.2.1.
@@ -128,7 +213,7 @@ blocks this bitstream leaves out (streams, sampler, WiFi).
 ## Gateware: an import, not a copy
 
 T263 D3 and D7 describe a copy: the core's own host files as `cores/c64scpu/mono/host`, and `c64_basic` at a pinned
-commit. This folder keeps the C64 as an import (a pinned commit of TRX64-Ultimate plus three patches) for now, because:
+commit. This folder keeps the C64 as an import (a pinned commit of TRX64-Ultimate plus four patches) for now, because:
 
 - **The size of a copy.** `c64_basic` at the pinned commit reads 644 files of `cores/`, `designs/`, `vendor/` and
   `constraints/` of TRX64-Ultimate. `cores/c64scpu/mono` copies only the host files (64) because its C64 is this
@@ -152,6 +237,7 @@ core into the matrix; it is the maintainer's flow and wants his decision on whic
     cores/c64vicx/mono/build.sh build_vicx --bit
     cores/c64vicx/mono/pack.sh <trx64-sdk-0.6.0.tar.gz> cores/c64vicx/mono/work/designs/c64_basic/build_vicx/c64_basic.bit
 
+The WiFi bundle is the same three steps with `--variant wifi` in `build.sh` and `pack.sh` (section "The WiFi variant").
 `build.sh` runs the copy's own `run_vivado.sh` (Vivado on Windows; `$VIVADO`, `$THREADS`, `$TRX_CACHE`). Two builds at
 the same time need a cache folder each. `pack.sh` needs `python3`, and `riscv32-unknown-elf-gcc` or `TRX_BUILD_IMAGE`.
 The bundle goes to `<medium>/cores/c64vicx.cor`; the ROMs the person supplies go to `<medium>/cores/c64vicx/roms/`.
