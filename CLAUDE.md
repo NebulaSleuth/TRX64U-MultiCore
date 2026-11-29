@@ -27,7 +27,7 @@ runs at a time there, one of them maybe TRX64-Ultimate's (`ci/lib.sh` heavy_lock
 Vivado runs with `host/` as its working directory, so paths in the Tcl files are relative to it.
 
 ## Language
-Chat with Alex in German; code, commits, specs, TODO and every document in English (quotes translated).
+Code, commits, specs, TODO and every document in English (quotes translated).
 
 ## Priority: deliver fast (Alex, 2026-11-08)
 "All I want is to deliver fast. At the cost of quality, gladly, because there are testers" (translated). Shortest path to a package in the
