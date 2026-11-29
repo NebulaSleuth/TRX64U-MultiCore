@@ -138,9 +138,20 @@ Ethernet cable, the ROM files in `/SD/cores/c64vicx-wifi/roms/`. Everything belo
   t28_dma need it, as on the Ethernet build). t02_stock_unlock fails with 02 as in every build: no "VIC-X off" switch. One request
   of the first run got no answer in time and was repeated; an earlier run of the unchanged test script stopped at such a timeout.
 - **Seen:** the two REU settings set over REST were written to the bundle's settings file.
-- **Not run:** the nine demos, a drive on the IEC port, a cartridge, the menu on the screen (the Network page with the group
-  "WiFi"), the settings of the Services group and what `net.fx` does with them, a long transfer, the radio's switch, a start with
-  an Ethernet cable in the socket.
+- **Run (2026-11-29):** the nine VIC-X demos, each started over WiFi from its REU image and PRG, the REU on with 16 MB, no
+  cartridge. Every REU image loads, every PRG starts and the machine stays "Running"; no request timed out. The demos' own
+  readouts, read from screen memory, are the Ethernet bundle's: `parallax` FPS 50 with a counting score, `bullets` 64 sprites
+  with a counting hit count, `bigworld` FPS 50, `wide` FPS 50, `blitter` FPS 32 in the expand scene. `gallery`, `sixteen`,
+  `desktop` and `timewarrior` have no text to read. The HDMI picture was not judged from here.
+- **Run (2026-11-29), by the core's author:** a real drive on the IEC port loads a game. Action Replay 6 (`.crt`) attached: its
+  fastload loads that game from the real drive, and the game runs.
+- **Run (2026-11-29), a fault not explained:** Action Replay 5 (`.crt`) attached, its fastload on, the same game from the same
+  real disk: the game's 89-block file stops after 27 blocks with the status "end of file" and no error. Read from the C64's
+  memory against a D64 of the disk: the 27 blocks of tracks 17 and 16 are right to the byte, the first block of track 15 never
+  arrives, and the two shorter files of the disk are whole. Tried once. Not tried: a second load, another long file, the D64 in
+  the built-in drive, the Ethernet bundle. So it is open whether this is the core's IEC timing, that cartridge image or the disk.
+- **Not run:** the menu on the screen (the Network page with the group "WiFi"), the settings of the Services group and what
+  `net.fx` does with them, a long transfer, the radio's switch, a start with an Ethernet cable in the socket.
 
 ## On the board: the Ethernet bundle (run, 2026-11-28)
 
