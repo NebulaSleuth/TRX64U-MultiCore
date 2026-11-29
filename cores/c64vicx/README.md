@@ -134,6 +134,11 @@ Ethernet cable, the ROM files in `/SD/cores/c64vicx-wifi/roms/`. Everything belo
 - **Run:** the WiFi is up under the core at the address the host had: `wifi.state` "Link up", `wifi.onoff` "On", a network name
   and an address in `wifi.ssid` and `wifi.ip`. The REST service, the UI service's grant and FTP answer.
 - **Run:** the wired interface is there without a link, as read above: `net.eth_status` "No link", `net.eth_ip` "-".
+- **Run (2026-11-29):** version 0.1.1, the same bitstream with the app linked from SDK 0.6.2 (base 4.1, source 64bc8486), started
+  from host 0.2.1: "C64 with VIC-X (Ethernet)", 167 operations, BASIC READY, the saved settings read (REU 16 MB, NTSC),
+  `/v1/info` valid JSON with the Ultimate-format members, and the same 32 of 33 conformance tests pass. The link from SDK 0.6.1
+  ran the same way, but its `/v1/info` was not valid JSON (upstream's fix is 0.6.2). The only source change for base 4.1: the
+  Input tab's task is named "Map buttons, port 2" (`cut_menu.py`, T273 D4). Not run on 0.1.1: the WiFi bundle, a demo, host 0.3.0.
 - **Run:** the VIC-X conformance tests, 33 programs: 30 pass with the defaults, 32 with the REU on and 16 MB (t27_windows and
   t28_dma need it, as on the Ethernet build). t02_stock_unlock fails with 02 as in every build: no "VIC-X off" switch. One request
   of the first run got no answer in time and was repeated; an earlier run of the unchanged test script stopped at such a timeout.
@@ -162,7 +167,7 @@ Ethernet cable, the ROM files in `/SD/cores/c64vicx-wifi/roms/`. Everything belo
   and 122 states (the library registered). The ROMs load and the C64 is at BASIC's `READY.`.
 - **Run:** the menu stops the machine with the debugger cut (`dbg`): the jiffy clock at `$A0` counts 62 in a second with the menu
   closed, 0 with it open, 61 after it closes. No `dbgslim` build is needed for that.
-- **Run:** the VIC-X conformance tests (`run_vicx_tests.py` of the port's repository): 34 of 35 pass. t27_windows and t28_dma
+- **Run:** the VIC-X conformance tests (`run_vicx_tests.py` of the port's repository): 32 of the 33 it runs pass (t06_reset and t09_snapshot of the 35 need the emulator's monitor and are not in its list). t27_windows and t28_dma
   pass with the REU on and 16 MB (they fail with the defaults, REU off and 2 MB: XRAM is the REU's memory). t02_stock_unlock
   fails with 02 as in every build so far: it is the test for VIC-X switched off, and this build has no switch.
 - **Run:** the nine VIC-X demos, each started from its REU image and PRG (`run_demo.py`) and looked at on the HDMI picture by

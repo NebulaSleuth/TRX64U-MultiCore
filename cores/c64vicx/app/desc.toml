@@ -335,7 +335,7 @@ pick_dir = true
 
 [[task]]                           # T228 R10: a row of F5 > Input (T226: its group is a settings tab's); the dialog opens without a pad and waits for one (T225 D3)
 group = "input"
-label = "Map USB controller buttons"
+label = "Map buttons, port 2"
 op = "menu.pad_map_port"
 
 [[media]]

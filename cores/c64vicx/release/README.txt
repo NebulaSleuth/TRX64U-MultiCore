@@ -1,4 +1,4 @@
-C64 with VIC-X for TRX64U MultiCore, version 0.1.0 (2026-11-29)
+C64 with VIC-X for TRX64U MultiCore, version 0.1.1 (2026-11-29)
 ================================================================
 
 A Commodore 64 core with the VIC-X video hardware added, for the Commodore 64
@@ -52,10 +52,10 @@ Run a demo
 
 Demos: parallax, bullets, gallery, bigworld, wide, sixteen, blitter, desktop.
 desktop is used with a joystick in port 2 (this core has no mouse input).
-All eight were run on the board with both builds, and in PAL and NTSC with
-the Ethernet build.
+All eight were run on the board with both builds of 0.1.0, and in PAL and
+NTSC with the Ethernet build.
 
-Known limits of 0.1.0
+Known limits of 0.1.1
 ---------------------
 - No mouse or paddles (1351, POTX/POTY).
 - Cartridges: an Action Replay 6 image runs, with its fast loader on a real
@@ -65,6 +65,15 @@ Known limits of 0.1.0
   the sample player, the audio streams and the machine-code monitor.
 - The menu's "WiFi" row is also shown in the Ethernet build, where it does
   nothing.
+
+Changes
+-------
+0.1.1  The application is built on the newer base of TRX64U MultiCore
+       (SDK 0.6.2): REST answers in the Ultimate's format too, and the menu
+       follows the host's newer layout rules. The FPGA part is unchanged.
+       The Ethernet build was started and tested on the board; the WiFi
+       build of 0.1.1 was not started before this release.
+0.1.0  First release.
 
 Source
 ------

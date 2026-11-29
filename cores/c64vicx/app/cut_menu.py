@@ -29,7 +29,9 @@ CUTS = {"eth": re.compile(CUT_COMMON + r'^anchor = "F8/expert/(Streams|WiFi)"|^g
         "wifi": re.compile(CUT_COMMON + r'^anchor = "F8/expert/(Streams|Ethernet)"|^group = "(Streams|Ethernet)"|^key = "(Vol|Pan) Sampler [LR]"')}
 # the lists that name a cut group or page
 GROUPS = ('groups = ["TRX64", "Recording"]', 'groups = ["TRX64"]')
-EDITS = {"eth": (GROUPS,
+# base 4.1 (SDK 0.6.1, T273 D4): the task of menu.pad_map_port has one name on every core's Input tab
+PADMAP = ('label = "Map USB controller buttons"', 'label = "Map buttons, port 2"')
+EDITS = {"eth": (GROUPS, PADMAP,
          ('groups = ["Ethernet", "WiFi", "Services", "Time_synchronization", "Streams", "FTP_hosts"]',
           'groups = ["Ethernet", "Services", "Time_synchronization", "FTP_hosts"]'),
          ('pages = "Network_settings=Ethernet+WiFi+Services+Time_synchronization,Streams,FTP_hosts"',
@@ -38,7 +40,7 @@ EDITS = {"eth": (GROUPS,
          # the files of its list; this file is not in it, so the two defaults are empty here (they count only once DHCP is turned off)
          ('default = "192.168.' + '2.64"', 'default = "0.0.0.0"'), ('default = "192.168.' + '2.1"', 'default = "0.0.0.0"')),
          # wifi: the group "Ethernet" is out, and the static address's defaults with it
-         "wifi": (GROUPS,
+         "wifi": (GROUPS, PADMAP,
          ('groups = ["Ethernet", "WiFi", "Services", "Time_synchronization", "Streams", "FTP_hosts"]',
           'groups = ["WiFi", "Services", "Time_synchronization", "FTP_hosts"]'),
          ('pages = "Network_settings=Ethernet+WiFi+Services+Time_synchronization,Streams,FTP_hosts"',
