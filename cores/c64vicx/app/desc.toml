@@ -2751,7 +2751,7 @@ apply = "settings.noop"
 
 [core]
 id = "VICX"                            # the ID block of the C64-vicx bitstream (mono/patches/0003-core-identity.patch)
-name = "C64 with VIC-X"                # the manifest name of c64vicx.cor: the hand-over and the bundle's records are matched by it
+name = "C64 with VIC-X (Ethernet)"                # the manifest name of c64vicx.cor: the hand-over and the bundle's records are matched by it
 title = "C64 with VIC-X"
 short_title = "VICX"
 folder = "c64vicx"
