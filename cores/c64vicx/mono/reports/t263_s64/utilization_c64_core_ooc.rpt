@@ -1,0 +1,93 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date         : Fri Nov 27 16:30:08 2026
+| Host         : (local) running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file build_t263_s64/utilization_c64_core_ooc.rpt
+| Design       : c64_core
+| Device       : xc7a50tfgg484-1
+| Speed File   : -1
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------------------+-------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+|           Instance          |             Module            | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
++-----------------------------+-------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+| c64_core                    |                         (top) |      17976 |      17332 |     396 |  248 | 13004 |     34 |     15 |         12 |
+|   (c64_core)                |                         (top) |        108 |        108 |       0 |    0 |  2644 |      0 |      0 |          0 |
+|   c64                       |                       c64_top |      16687 |      16097 |     342 |  248 |  9286 |      9 |     14 |         12 |
+|     (c64)                   |                       c64_top |         42 |         42 |       0 |    0 |   242 |      0 |      1 |          0 |
+|     c64_bus_arbiter_0       |               c64_bus_arbiter |        101 |        101 |       0 |    0 |    43 |      0 |      0 |          0 |
+|     c64_redip_cia_0         |                 c64_redip_cia |        637 |        637 |       0 |    0 |   379 |      0 |      0 |          0 |
+|       (c64_redip_cia_0)     |                 c64_redip_cia |         86 |         86 |       0 |    0 |    26 |      0 |      0 |          0 |
+|       cia_core_0            |                   cia_core_12 |        551 |        551 |       0 |    0 |   353 |      0 |      0 |          0 |
+|         tod                 |                    cia_tod_22 |        177 |        177 |       0 |    0 |   121 |      0 |      0 |          0 |
+|           (tod)             |                    cia_tod_22 |        162 |        162 |       0 |    0 |   118 |      0 |      0 |          0 |
+|         ports               |                  cia_ports_18 |        118 |        118 |       0 |    0 |    51 |      0 |      0 |          0 |
+|         serial              |                 cia_serial_19 |         55 |         55 |       0 |    0 |    43 |      0 |      0 |          0 |
+|         timer_b             |                  cia_timer_21 |         61 |         61 |       0 |    0 |    40 |      0 |      0 |          0 |
+|     c64_redip_cia_1         | c64_redip_cia__parameterized0 |        475 |        475 |       0 |    0 |   351 |      0 |      0 |          0 |
+|       cia_core_0            |                      cia_core |        459 |        459 |       0 |    0 |   351 |      0 |      0 |          0 |
+|         ports               |                     cia_ports |         58 |         58 |       0 |    0 |    51 |      0 |      0 |          0 |
+|         timer_a             |                     cia_timer |         53 |         53 |       0 |    0 |    40 |      0 |      0 |          0 |
+|         timer_b             |                  cia_timer_10 |         67 |         67 |       0 |    0 |    40 |      0 |      0 |          0 |
+|         tod                 |                       cia_tod |        166 |        166 |       0 |    0 |   121 |      0 |      0 |          0 |
+|           (tod)             |                       cia_tod |        151 |        151 |       0 |    0 |   118 |      0 |      0 |          0 |
+|     c64_redip_sid_0         |                 c64_redip_sid |       1795 |       1546 |      26 |  223 |  1137 |      4 |      5 |          2 |
+|       (c64_redip_sid_0)     |                 c64_redip_sid |        348 |        348 |       0 |    0 |    37 |      0 |      0 |          0 |
+|       dc_blocker_0          |                    dc_blocker |         73 |         73 |       0 |    0 |    43 |      0 |      0 |          0 |
+|       dc_blocker_1          |                  dc_blocker_8 |         73 |         73 |       0 |    0 |    43 |      0 |      0 |          0 |
+|       sid_api_0             |                       sid_api |       1269 |       1020 |      26 |  223 |   916 |      4 |      5 |          2 |
+|         core                |                      sid_core |       1239 |        990 |      26 |  223 |   855 |      4 |      5 |          2 |
+|           (core)            |                      sid_core |         44 |         44 |       0 |    0 |    94 |      0 |      0 |          0 |
+|           control           |                   sid_control |        284 |        223 |      10 |   51 |   186 |      0 |      0 |          0 |
+|           envelope          |                  sid_envelope |        162 |        113 |       0 |   49 |    65 |      0 |      0 |          0 |
+|           filter            |                    sid_filter |        274 |        242 |      16 |   16 |   203 |      0 |      1 |          1 |
+|             (filter)        |                    sid_filter |        269 |        237 |      16 |   16 |   203 |      0 |      1 |          1 |
+|           waveform          |                  sid_waveform |        478 |        371 |       0 |  107 |   295 |      4 |      4 |          0 |
+|     c64_reu_0               |                       c64_reu |       1125 |       1125 |       0 |    0 |   195 |      0 |      0 |          0 |
+|     cpu6510_0               |                       cpu6510 |       1647 |       1647 |       0 |    0 |   269 |      0 |      0 |          0 |
+|       (cpu6510_0)           |                       cpu6510 |         59 |         59 |       0 |    0 |   140 |      0 |      0 |          0 |
+|       CPU_6502N.cpu         |                     proc_core |       1588 |       1588 |       0 |    0 |   129 |      0 |      0 |          0 |
+|         ctrl                |                  proc_control |        251 |        251 |       0 |    0 |    22 |      0 |      0 |          0 |
+|         regs                |                proc_registers |       1334 |       1334 |       0 |    0 |   101 |      0 |      0 |          0 |
+|     turbo                   |                     c64_turbo |        300 |        300 |       0 |    0 |   203 |      0 |      0 |          0 |
+|     vicx_0                  |                      vicx_c64 |       8251 |       7947 |     304 |    0 |  4666 |      5 |      8 |         10 |
+|       u_vicx                |                          vicx |       8239 |       7935 |     304 |    0 |  4666 |      5 |      8 |         10 |
+|         (u_vicx)            |                          vicx |       2338 |       2202 |     136 |    0 |  1937 |      1 |      4 |          4 |
+|         gen_layers[0].lay   |                    vicx_layer |       2018 |       2018 |       0 |    0 |   573 |      1 |      0 |          3 |
+|         gen_layers[1].lay   |                  vicx_layer_3 |       2069 |       2069 |       0 |    0 |   573 |      1 |      0 |          3 |
+|         gen_spr.spr         |                  vicx_sprites |       1814 |       1646 |     168 |    0 |  1583 |      2 |      4 |          0 |
+|     vicx_mem_0              |                      vicx_mem |         99 |         99 |       0 |    0 |   186 |      0 |      0 |          0 |
+|     video_kawari_0          |                  vicii_kawari |       2198 |       2161 |      12 |   25 |  1560 |      0 |      0 |          0 |
+|       vic_inst              |                         vicii |       2168 |       2131 |      12 |   25 |  1558 |      0 |      0 |          0 |
+|         (vic_inst)          |                         vicii |         90 |         85 |       0 |    5 |    82 |      0 |      0 |          0 |
+|         vic_addressgen      |                    addressgen |         73 |         73 |       0 |    0 |    22 |      0 |      0 |          0 |
+|         vic_bus_access      |                    bus_access |         35 |         23 |      12 |    0 |   102 |      0 |      0 |          0 |
+|         vic_cycles          |                        cycles |        112 |        112 |       0 |    0 |    13 |      0 |      0 |          0 |
+|         vic_pixel_sequencer |               pixel_sequencer |         79 |         79 |       0 |    0 |   221 |      0 |      0 |          0 |
+|         vic_raster          |                        raster |        287 |        287 |       0 |    0 |    49 |      0 |      0 |          0 |
+|         vic_registers       |                     registers |        664 |        664 |       0 |    0 |   303 |      0 |      0 |          0 |
+|         vic_sprites         |                       sprites |        791 |        771 |       0 |   20 |   739 |      0 |      0 |          0 |
+|   cart                      |                     cart_slot |        998 |        944 |      54 |    0 |   793 |      1 |      1 |          0 |
+|     (cart)                  |                     cart_slot |        221 |        167 |      54 |    0 |   633 |      1 |      1 |          0 |
+|     model                   |                 c64_cartridge |        777 |        777 |       0 |    0 |   160 |      0 |      0 |          0 |
+|       (model)               |                 c64_cartridge |        150 |        150 |       0 |    0 |    28 |      0 |      0 |          0 |
+|       c64_action_replay_0   |             c64_action_replay |         79 |         79 |       0 |    0 |    17 |      0 |      0 |          0 |
+|         u4                  |               LS273_D_FF_8BIT |         58 |         58 |       0 |    0 |     8 |      0 |      0 |          0 |
+|       c64_eeprom_0          |              c64_eeprom_93c86 |        407 |        407 |       0 |    0 |    70 |      0 |      0 |          0 |
+|       c64_flash_0           |                 c64_flash_amd |        141 |        141 |       0 |    0 |    45 |      0 |      0 |          0 |
+|   mem                       |                       c64_mem |         56 |         56 |       0 |    0 |    65 |     24 |      0 |          0 |
+|   slot                      |                     slot_port |        127 |        127 |       0 |    0 |   215 |      0 |      0 |          0 |
++-----------------------------+-------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+
+

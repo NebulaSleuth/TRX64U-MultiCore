@@ -1,0 +1,41 @@
+diff --git a/designs/c64_basic/trx_io.v b/designs/c64_basic/trx_io.v
+index 5d8e478..0840de8 100644
+--- a/designs/c64_basic/trx_io.v
++++ b/designs/c64_basic/trx_io.v
+@@ -23,7 +23,7 @@
+ // Byte-wide IO bus, read data with ack; multi-byte registers little endian
+ // (offsets inside the page are ours, ARCH leaves them open; page 8 is the sampler's, below):
+ //   page 0  0x101A0000
+-//     000-003  ID         R    "TRX2"
++//     000-003  ID         R    "VICX" (C64-vicx, T263; the trx64 core answers "TRX2")
+ //     004      CAPS       R    b0 page 0 gate/capture control, b1 page 1 (state
+ //                              bus), b2 page 2 (engine, frame ring), b3 page 3
+ //                              (debug, trx_dbg.v / drv_dbg.v), b4 page 4
+@@ -327,10 +327,10 @@ module trx_io (
+             if (off == 12'h000) q <= {7'd0, ee_gid};
+         end else if (page == 4'd0)
+             case (off)
+-            12'h000: q <= "T";
+-            12'h001: q <= "R";
+-            12'h002: q <= "X";
+-            12'h003: q <= "2";
++            12'h000: q <= "V";                               // the C64-vicx core's own identity (T263): "VICX"
++            12'h001: q <= "I";
++            12'h002: q <= "C";
++            12'h003: q <= "X";
+             12'h004: q <= 8'hFF;
+             12'h005: q <= 8'hF7;
+             12'h006: q <= caps3;
+diff --git a/designs/c64_basic/trx_sys.v b/designs/c64_basic/trx_sys.v
+index 439fa6e..68e8682 100644
+--- a/designs/c64_basic/trx_sys.v
++++ b/designs/c64_basic/trx_sys.v
+@@ -203,7 +203,7 @@ module trx_sys (
+     always @(*) begin
+         rv = 32'd0;
+         case (op_a)
+-        14'h0000: rv = 32'h32585254;                            // "TRX2"
++        14'h0000: rv = 32'h58434956;                            // "VICX" (C64-vicx, T263)
+         14'h0040: rv = {22'd0, sb_frozen, halted, 7'd0, gate_frz};
+         14'h0041: rv = {24'd0, cap_every};
+         14'h0042: rv = {cap_nosnap, cap_gen};

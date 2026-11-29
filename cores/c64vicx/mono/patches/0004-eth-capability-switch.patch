@@ -1,0 +1,43 @@
+diff --git a/designs/c64_basic/top.v b/designs/c64_basic/top.v
+index 5783b7d9..00910412 100644
+--- a/designs/c64_basic/top.v
++++ b/designs/c64_basic/top.v
+@@ -42,7 +42,10 @@ module top #(
+     // capability bits 29:28 (itu.h CAPAB_FPGA_TYPE): 2 = XC7A50T (C64 Ultimate),
+     // 3 = XC7A100T (Ultimate 64 Elite II). The app and the boot ROM take the
+     // flash layout from it; build.tcl sets it from the part (T53).
+-    parameter [1:0] FPGA_TYPE = 2'd2
++    parameter [1:0] FPGA_TYPE = 2'd2,
++    // capability bit 24 (itu.h CAPAB_ETH_RMII): build.tcl sets it to 0 on request (TRX_ETH_CAP=0) in a build without the Ethernet MAC.
++    // The application's RMII driver makes its interface and its task only with the bit set.
++    parameter [0:0] ETH_RMII = 1'b1
+ ) (
+     input  wire       RMII_REFCLK,          // 50 MHz from the Ethernet PHY
+     input  wire       HDMI_REFCLK_P, HDMI_REFCLK_N,
+@@ -628,7 +631,7 @@ module top #(
+                                         icap_data[8*icap_g+6], icap_data[8*icap_g+7]};
+     end endgenerate
+     ICAPE2 #(.ICAP_WIDTH("X32")) icap_i0 (.CLK(cpu_clk), .CSIB(~icap_we), .RDWRB(1'b0), .I(icap_i), .O());
+-    ultimate_sys #(.g_capabilities({2'b00, FPGA_TYPE, 28'h5E40202})) ult (
++    ultimate_sys #(.g_capabilities({2'b00, FPGA_TYPE, 3'b010, ETH_RMII, 24'hE40202})) ult (
+         .clock(cpu_clk), .reset(cpu_rst),
+         .mem_request(m_request), .mem_tag(m_tag), .mem_read_writen(m_rwn),
+         .mem_address(m_address), .mem_byte_en(m_byte_en), .mem_wdata(m_wdata),
+diff --git a/designs/c64_basic/build.tcl b/designs/c64_basic/build.tcl
+index 1bb0cd36..de11378d 100644
+--- a/designs/c64_basic/build.tcl
++++ b/designs/c64_basic/build.tcl
+@@ -258,6 +258,13 @@ set trx_on {}
+ if {[info exists ::env(TRX_FEATURES)]} { set trx_on [split $::env(TRX_FEATURES) ", "] }
+ if {"jtag" ni $trx_on} { lappend top_defs -verilog_define NO_JTAG_DBG; puts "=== JTAG debug: off (TRX_FEATURES without jtag)" } \
+ else { puts "=== JTAG debug: on (TRX_FEATURES=jtag)" }
++# TRX_ETH_CAP=0: the capability bit CAPAB_ETH_RMII reads 0 (top.v ETH_RMII), so the application makes no Ethernet interface. Only for a build
++# that cuts the MAC (TRX_CUT eth), and not its default: without the interface the application has no "Ethernet Settings" store either, and
++# the SDK base's net.fx (0.6.0) then stops before it sets the services up. With the bit left at 1 the application sees an interface without link.
++if {[info exists ::env(TRX_ETH_CAP)] && $::env(TRX_ETH_CAP) eq "0"} {
++  if {"eth" ni $cut} { error "TRX_ETH_CAP=0 needs TRX_CUT to hold eth" }
++  lappend top_defs -generic ETH_RMII=1'b0; puts "=== Ethernet: CAPAB_ETH_RMII 0 (TRX_ETH_CAP=0)"
++}
+ synth_design -top top -part $part -generic FPGA_TYPE=$fpga_type {*}$top_defs
+ read_checkpoint -cell c64 $core_dcp
+ report_utilization -file $bdir/utilization_synth.rpt

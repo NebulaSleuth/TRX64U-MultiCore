@@ -1,0 +1,26 @@
+# The C64-vicx core (T263): the trx64 C64 without ring and monitor, with the VIC-X graphics and memory extension - cores/c64vicx.
+# A LARGE core (T263 D3): host part and C64 flat in ONE bitstream, with its own app linked from the SDK (cores/c64vicx/app/sdk.toml, T263 P9),
+# packed as c64vicx.cor (tools/pack_large_cor.sh; mono/pack.sh).
+# T263 Q12 leaves name and id open: the name stands here and in app/desc.core.toml ([core] name, title, short_title), nowhere else.
+id           = "c64vicx"
+name         = "C64 with VIC-X (Ethernet)"
+version      = "0.1.1"
+contract     = 2
+app          = "blueprint"     # the core's own app is linked from cores/c64vicx/app/sdk.toml (its library c64vicx, app/lib)
+delivery     = "cfw"           # no partial: a full bitstream, started by the host with IPROG
+order        = 22
+experimental = true
+# No pipeline stage builds this core (T92 D-17e): its gateware is not a tree of this repository yet. mono/import.sh takes TRX64-Ultimate at the
+# commit of mono/FROM from a clone and applies mono/patches/, and mono/build.sh runs that copy's own flat build (designs/c64_basic/build.tcl);
+# there is no mono/build_mono.tcl and no mono/host for ci/bitstream_mono.sh to read. README.md says why and what a tree of its own would take.
+pipeline     = false
+sources      = ["cores/c64vicx", ":(exclude)cores/c64vicx/trial"]
+# The variant mono/build.sh builds by default, as the copy's build.tcl reads it. TRX_CUT names the blocks left out so that the design fits the
+# 50T (stubs with the same ports): the ring's engine, the debugger and the drive debugger (T263 D1); UDP streams and sampler (D2); and beyond
+# T263's list the menu overlay (the app draws on the pixel layer), the cartridge model's EEPROM and flash (no GMod2 save, no EasyFlash write),
+# the WiFi module's UART and the SID sockets' audio. Two reDIP SIDs, VIC-X with 64 sprite entries and 16 on a line (inside VIC-X's spec).
+# mono/reports/README.md has the runs.
+mono_env     = ["TRX_SID=redip2", "TRX_VICX_SPR=64/16", "TRX_CUT=engine streams sampler overlay cartmodels wifi dbg sockaud drvdbg"]
+# The files the person supplies (names only, never files): the C64's KERNAL, BASIC and character ROM and the 1541 drive ROM, in
+# /SD/cores/c64vicx/roms/. Never in the repository, a release or a .cor.
+roms         = ["kernal-901227-03.bin", "basic-901226-01.bin", "chargen-901225-01.bin", "1541 drive"]

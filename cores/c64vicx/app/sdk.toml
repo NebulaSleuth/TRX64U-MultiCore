@@ -1,0 +1,120 @@
+# TOML B of the C64-vicx core's app (T263 P9; T239.3 D31, D55, D58): what its own app is linked from. The app is built from the SDK package alone
+# (tools/sdk_core_app.sh): the base's archives, the sources the base compiles for the core, the libraries named below and the blocks its TOML A names.
+#
+# The gateware is TRX64-Ultimate's c64_basic (mono/FROM) with VIC-X, so the app is that machine's: the TOML A (gateware.toml) holds every block of
+# the bitstream, the base's too (no base_blocks: nothing is taken from the MultiCore host's TOML A, this bitstream has none of the host's registers),
+# and the core's code is TRX64-Ultimate's trx64u base library at the same commit, ported to base 4.0 and linked here as the library c64vicx
+# (lib/PROVENANCE.md). No ring, no monitor, no online search (T263 D1, section 4).
+[app]
+name = "c64vicx"
+# D25: the packer puts desc.toml (with menu.toml: one record) into the .cor as record 6 and the app makes the core's descriptor from it; the app's
+# core table is empty (no `desc` symbol), the code of the core is the library desc.toml's `hooks` names
+desc_record = true
+toml_a = "gateware.toml"
+# the base's run.cc calls portdiag_attach (its descriptor is not in the table)
+base_sources = ["portdiag.cc"]
+
+# The core's own code: the entry and the core hooks (lib_trx64u.cc), the menu's operations (trx64u_ops.cc), the C64U settings (u64cfg.cc), the C64
+# descriptor's code (c64core.cc, c64_go.cc), the .cfw run (cfwrun.cc), the settings as the base shows them (setting.cc). The file names are
+# TRX64-Ultimate's, kept so that a renewal from there is a file compare.
+[[library]]
+name = "c64vicx"
+sources = ["lib_trx64u.cc", "trx64u_ops.cc", "u64cfg.cc", "c64core.cc", "c64_go.cc", "cfwrun.cc", "setting.cc"]
+headers = ["trx64u_lib.h", "trx64u_ops.h", "u64cfg.h", "c64core.h", "c64_go.h", "libc_extra.h", "resid8_filter.h", "sid_decide.h", "setlists.h"]
+register = "c64vicx_register"
+exports = [{ name = "corehooks", major = 1 }]
+needs = ["c64cart", "cbm1541", "uci", "tempdisk", "cbmprg"]
+heap_keep = 0
+heap_peak = 66044
+
+# The shared libraries of the package (libs/shared.toml is the catalog: sources, headers and entries copied from it).
+[[library]]
+name = "c64cart"
+sources = ["c64_cart.cc", "c64cart_exports.cc"]
+headers = ["c64_cart.h", "c64_cart_desc.h", "c64cart_api.h"]
+bind = "c64cart_bind"
+core = "c64cart_lib_core"
+exports = [{ name = "c64cart", major = 1, table = "c64cart_table" }]
+
+[[library]]
+name = "cbm1541"
+sources = ["cbm1541.cc", "d1541_drive.cc", "d1541_gcr.cc", "d1541_wd.cc", "cbm1541_exports.cc"]
+headers = ["cbm1541.h", "cbm1541_desc.h", "cbm1541_api.h", "d1541_drive.h", "d1541_gcr.h", "d1541_wd.h"]
+bind = "cbm1541_bind"
+exports = [{ name = "cbm1541", major = 1, table = "cbm1541_table" }]
+register_ops = "cbm1541_register"
+capability = "drive_a"
+needs = ["newfile"]
+
+[[library]]
+name = "newfile"
+sources = ["newfile.cc"]
+headers = ["newfile.h"]
+
+# The Ultimate Command Interface ($DF1C): TRX64-Ultimate's own library (lib/trxuci*, command_intf.cc, network_target.cc), with its export "uci".
+[[library]]
+name = "uci"
+sources = ["trxuci.cc", "trxuci_slot.cc", "trxuci_exports.cc", "command_intf.cc", "network_target.cc"]
+headers = ["trxuci.h", "trxuci_slot.h", "trxuci_api.h", "command_intf.h", "command_target.h", "network_target.h"]
+bind = "uci_bind"
+freeze_request = "uci_take_freeze_request"
+exports = [{ name = "uci", major = 1, table = "uci_table" }]
+
+[[library]]
+name = "tempdisk"
+sources = ["tempdisk.cc", "tempdisk_exports.cc"]
+headers = ["tempdisk.h", "tempdisk_api.h"]
+exports = [{ name = "tempdisk", major = 1, table = "tempdisk_table" }]
+init = "tempdisk_lib_init"
+
+[[library]]
+name = "cbmprg"
+sources = ["cbm_prg.cc", "cbmprg_exports.cc"]
+headers = ["cbm_prg.h", "cbmprg_api.h"]
+bind = "cbmprg_bind"
+exports = [{ name = "cbmprg", major = 1, table = "cbmprg_table" }]
+
+[[library]]
+name = "dma"
+sources = ["dmasvc.cc"]
+headers = ["dmasvc.h"]
+start = "dmasvc_start"
+
+[[library]]
+name = "t64"
+sources = ["t64.cc", "t64_vlist.cc"]
+headers = ["t64.h"]
+bind = "t64_bind"
+
+[[library]]
+name = "mouse"
+sources = ["mousesink.cc", "mouse_exports.cc", "mouse_board.cc"]
+headers = ["mousesink.h", "mouse_api.h"]
+exports = [{ name = "mouse", major = 1, table = "mouse_table" }]
+init = "mouse_lib_init"
+
+[[library]]
+name = "pad"
+sources = ["pad.cc", "hidpad.cc", "pad_ops.cc", "padwiz.cc", "xinput.cc", "usb_xinput.cc", "pad_exports.cc", "pad_board.cc"]
+headers = ["pad.h", "hidpad.h", "xinput.h", "usb_xinput.h", "pad_api.h"]
+exports = [{ name = "pad", major = 1, table = "pad_table" }]
+init = "pad_lib_init"
+core = "pad_lib_core"
+
+[[library]]
+name = "padkeys"
+sources = ["padkeys.cc", "padkeys_exports.cc"]
+headers = ["padkeys.h", "padkeys_api.h"]
+exports = [{ name = "padkeys", major = 1, table = "padkeys_table" }]
+
+[[library]]
+name = "fastseek"
+sources = ["fastseek.cc", "fastseek_exports.cc"]
+headers = ["fastseek.h", "fastseek_api.h"]
+bind = "fastseek_bind"
+
+[[library]]
+name = "ftp"
+sources = ["ftp_client.cc", "ftp_exports.cc"]
+headers = ["ftp_client.h", "ftp_api.h"]
+bind = "ftp_bind"
