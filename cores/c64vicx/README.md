@@ -95,6 +95,11 @@ blocks this bitstream leaves out (streams, sampler, WiFi).
   | `desktop` | runs with a joystick in port 2. No mouse: the trx64 C64 has no 1351 or paddle path (POTX/POTY read `$FF`) |
   | `timewarrior` | looks right (16 MB REU image) |
 
+- **Run:** the same nine demos in NTSC ("System Mode" set to NTSC over REST, live, not saved; the KERNAL's flag `$02A6` read 0),
+  bundle "C64 with VIC-X (Ethernet)", each looked at by the core's author: all nine look right. Readouts: `parallax`, `wide` and
+  `bigworld` FPS 60; `blitter` FPS 30 in its expand scene (half rate, as in PAL); `bullets` counts hits with 64 sprites;
+  `timewarrior` with sound; `desktop` with the joystick.
+
 - **Run:** the menu opened from the keyboard stops the machine too (the state read "Frozen" while it was open).
 - **Run:** a real 1541 on the IEC port, the built-in drive moved to device 9 in the menu: a commercial game loads from
   device 8 and runs (seen by the core's author).
