@@ -6,7 +6,7 @@
     python3 cut_menu.py menu  <trx64u menu.toml>                > the cut menu alone (lib/setlists.py reads it)
     python3 cut_menu.py ops   <trx64u ops_trx64u.txt>           > ops.txt
 
-    --variant wifi [--name-suffix " (WiFi)"] before the command: the description of the bundle whose bitstream has the WiFi module and no
+    --variant wifi [--name "C64 with VIC-X (WiFi)"] before the command: the description of the bundle whose bitstream has the WiFi module and no
     Ethernet MAC (../mono/variant.sh; regen.sh makes every file). Default eth: the Ethernet port and no WiFi.
 
 A top-level table (with the comment lines directly above it) goes when one of its value lines names what is cut; the pages "timewarp" and
@@ -16,7 +16,7 @@ TRX64-Ultimate commit is this script again and a compare.
 
 The wifi variant keeps the three Wi-Fi rows (state, network, address) and takes out the Ethernet rows and the group "Ethernet" (DHCP and the static
 address of the wired interface: the WiFi's address settings are the host's, the base reads them at its start). The operation list is the same for
-both: net.* and wifi.* are the base's. With --name-suffix the [core] name and title of desc.core.toml get the suffix: the application starts the
+both: net.* and wifi.* are the base's. With --name the [core] name of desc.core.toml is that text: the application starts the
 machine only when the bundle's manifest name is the description's name."""
 import re
 import sys
@@ -91,23 +91,23 @@ def subcut(block):
     return out
 
 
-def core_tables(path, suffix):
-    """desc.core.toml; with a suffix, the [core] name and title carry it (the manifest name of the variant's bundle, ../mono/variant.sh)"""
+def core_tables(path, name):
+    """desc.core.toml; with a name, the [core] name is that text (the manifest name of the variant's bundle, ../mono/variant.sh)"""
     text = open(path, encoding="utf-8", newline="").read()
-    for key in ("name", "title") if suffix else ():
-        text, n = re.subn(r'(?m)^(%s = "[^"\n]*)"' % key, lambda m: m.group(1) + suffix + '"', text, count=1)
+    if name:
+        text, n = re.subn(r'(?m)^name = "[^"\n]*"', lambda m: 'name = "%s"' % name, text, count=1)
         if n != 1:
-            sys.exit("cut_menu.py: desc.core.toml has no [core] %s" % key)
+            sys.exit("cut_menu.py: desc.core.toml has no [core] name")
     return text
 
 
 def main(argv):
-    variant, suffix = "eth", ""
-    while len(argv) > 1 and argv[0] in ("--variant", "--name-suffix"):
+    variant, name = "eth", ""
+    while len(argv) > 1 and argv[0] in ("--variant", "--name"):
         if argv[0] == "--variant":
             variant = argv[1]
         else:
-            suffix = argv[1]
+            name = argv[1]
         argv = argv[2:]
     if variant not in CUTS:
         sys.exit("cut_menu.py: --variant eth or wifi")
@@ -135,7 +135,7 @@ def main(argv):
         made = "# MADE by cut_menu.py desc" if variant == "eth" else "# MADE by cut_menu.py --variant %s desc" % variant
         text = (made + ": TRX64-Ultimate's software/trx64u/base/menu.toml (the commit of ../mono/FROM) without ring, monitor and online\n"
                 "# search, then desc.core.toml. Do not edit: change desc.core.toml or cut_menu.py and make it again.\n" + text.rstrip("\n") + "\n\n"
-                + core_tables(argv[2], suffix))
+                + core_tables(argv[2], name))
     sys.stdout.buffer.write(text.encode())
 
 

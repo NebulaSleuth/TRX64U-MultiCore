@@ -7,13 +7,14 @@
 #   wifi  the WiFi module, no Ethernet: the Ethernet MAC is cut. Bundle c64vicx-wifi.cor.
 #
 # Both carry the core id c64vicx and the folder c64vicx, so the ROM files and the settings on the medium are one set for both.
-# The variant's part of the name stands here and nowhere else: pack.sh and ../app/regen.sh append V_NAME_SUFFIX to the name of
-# core.toml and of ../app/desc.core.toml.
+# The eth variant's name is that of core.toml and ../app/desc.core.toml. Another variant's name stands here and nowhere else (V_NAME):
+# pack.sh writes it into the manifest and ../app/regen.sh into the variant's description; the two must be equal or the application
+# does not start the machine. V_ICON is the variant's tile of the host's boot menu (../logo/).
 vicx_variant() {
   V_COMMON="engine streams sampler overlay cartmodels"
   case "$1" in
-    eth)  V_CUT="$V_COMMON wifi dbg sockaud drvdbg"; V_FILE="c64vicx";      V_NAME_SUFFIX="";        V_VER_SUFFIX="" ;;
-    wifi) V_CUT="$V_COMMON eth dbg sockaud drvdbg";  V_FILE="c64vicx-wifi"; V_NAME_SUFFIX=" (WiFi)"; V_VER_SUFFIX="-wifi" ;;
+    eth)  V_CUT="$V_COMMON wifi dbg sockaud drvdbg"; V_FILE="c64vicx";      V_NAME="";                      V_ICON="icon.rgb565";      V_VER_SUFFIX="" ;;
+    wifi) V_CUT="$V_COMMON eth dbg sockaud drvdbg";  V_FILE="c64vicx-wifi"; V_NAME="C64 with VIC-X (WiFi)"; V_ICON="icon-wifi.rgb565"; V_VER_SUFFIX="-wifi" ;;
     *) echo "unknown variant '$1': eth or wifi" >&2; return 2 ;;
   esac
 }

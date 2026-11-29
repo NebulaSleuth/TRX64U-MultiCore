@@ -20,6 +20,6 @@ python3 cut_menu.py ops "$T/ops.txt" > ops.txt
 for v in wifi; do
   vicx_variant "$v"
   mkdir -p "variant/$v"
-  python3 cut_menu.py --variant "$v" --name-suffix "$V_NAME_SUFFIX" desc "$T/menu.toml" desc.core.toml > "variant/$v/desc.toml"
+  python3 cut_menu.py --variant "$v" --name "$V_NAME" desc "$T/menu.toml" desc.core.toml > "variant/$v/desc.toml"
 done
 echo "regen.sh: desc.toml, ops.txt, variant/wifi/desc.toml from $COMMIT"
