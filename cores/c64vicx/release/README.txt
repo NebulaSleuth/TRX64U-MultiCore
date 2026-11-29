@@ -1,0 +1,74 @@
+C64 with VIC-X for TRX64U MultiCore, version 0.1.0 (2026-11-29)
+================================================================
+
+A Commodore 64 core with the VIC-X video hardware added, for the Commodore 64
+Ultimate / Ultimate 64 Elite II running the TRX64U MultiCore host, plus eight
+VIC-X demos. Not an official TRX64 release.
+
+Two builds of the same core. Pick the one that matches how your board is on
+the network:
+
+  cores/c64vicx.cor        "C64 with VIC-X (Ethernet)"  wired network, no WiFi
+  cores/c64vicx-wifi.cor   "C64 with VIC-X (WiFi)"      WiFi, no wired network
+
+The FPGA has room for only one of the two network interfaces next to VIC-X.
+Use the WiFi build without an Ethernet cable plugged in. Both can be installed
+side by side.
+
+What you need
+-------------
+- A Commodore 64 Ultimate or Ultimate 64 Elite II with the TRX64U MultiCore
+  host installed, version 0.2.1 (the version this was tested on):
+  https://github.com/Jondalar/TRX64U-MultiCore
+- Your own C64 ROM files. None are included.
+
+Install
+-------
+1. Copy the .cor file to the cores folder of the board's SD card:
+     /SD/cores/c64vicx.cor       or      /SD/cores/c64vicx-wifi.cor
+2. Put your ROM files into the core's own folder, named after the .cor file:
+     /SD/cores/c64vicx/roms/         for the Ethernet build
+     /SD/cores/c64vicx-wifi/roms/    for the WiFi build
+   The files, with these names:
+     basic.bin     C64 BASIC ROM, 8 KB
+     kernal.bin    C64 KERNAL ROM, 8 KB
+     chargen.bin   C64 character ROM, 4 KB
+     1541.rom      1541 drive ROM, 16 KB
+   Each build reads only its own folder, so two builds need two sets.
+   Do this before the first start. A start without the ROM files stops with a
+   "ROM files" message, and later starts can then say "Libraries skipped":
+   in that case set lib_attempt=0 in the board's /Flash/boot.cfg.
+3. In the host's boot menu press F3, go to /SD/cores, select the .cor file
+   and press A to add it to the boot menu.
+4. Start "C64 with VIC-X" from the boot menu.
+
+Run a demo
+----------
+1. Copy the vicx-demos folder to the SD card.
+2. In the core's menu, turn the RAM expansion unit on and set the REU size to
+   16 MB. The demos keep their data in XRAM, which is the REU's memory.
+3. In the menu's file browser select the demo's .reu file, "Load into REU".
+4. Select the demo's .prg file, "Run PRG".
+
+Demos: parallax, bullets, gallery, bigworld, wide, sixteen, blitter, desktop.
+desktop is used with a joystick in port 2 (this core has no mouse input).
+All eight were run on the board with both builds, and in PAL and NTSC with
+the Ethernet build.
+
+Known limits of 0.1.0
+---------------------
+- No mouse or paddles (1351, POTX/POTY).
+- Cartridges: an Action Replay 6 image runs, with its fast loader on a real
+  1541. An Action Replay 5 image stopped a long load part way in one try.
+  Epyx FastLoad and Final Cartridge III images are not supported.
+- Some functions of the stock core are cut to make room for VIC-X, among them
+  the sample player, the audio streams and the machine-code monitor.
+- The menu's "WiFi" row is also shown in the Ethernet build, where it does
+  nothing.
+
+Source
+------
+This core is free software under the GNU General Public License, version 3.
+  Core:  https://github.com/NebulaSleuth/TRX64U-MultiCore  (cores/c64vicx)
+  VIC-X: https://github.com/NebulaSleuth/VIC-X
+Specification and documentation: https://extrastrength.com/vic-x-docs.html
