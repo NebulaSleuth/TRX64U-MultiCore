@@ -72,6 +72,59 @@ blocks this bitstream leaves out (streams, sampler, WiFi).
 - **Known gap:** `trx_io.v`'s CAPS byte is a constant and still names the debug and engine pages that are stubs here.
 - **Not measured:** Vivado 2024.1, the pipeline's version.
 
+## The WiFi variant
+
+One tree builds two bundles (`mono/variant.sh`): `eth`, the default and everything above, and `wifi`: the WiFi module in, the
+Ethernet MAC out. Nothing of this section has been on a board.
+
+    cores/c64vicx/mono/build.sh build_vicx_wifi --variant wifi --bit
+    cores/c64vicx/mono/pack.sh --variant wifi <trx64-sdk-0.6.0.tar.gz> cores/c64vicx/mono/work/designs/c64_basic/build_vicx_wifi/c64_basic.bit
+
+What a variant changes, and what it does not:
+
+| | `eth` | `wifi` |
+|---|---|---|
+| Cut list (`TRX_CUT`) | `... wifi dbg sockaud drvdbg` | `... eth dbg sockaud drvdbg` |
+| Bundle | `c64vicx.cor` | `c64vicx-wifi.cor` |
+| Name, version | "C64 with VIC-X (Ethernet)", 0.1.0 | "C64 with VIC-X (WiFi)", 0.1.0-wifi |
+| Tile | `logo/icon.rgb565` | `logo/icon-wifi.rgb565` |
+| Description | `app/desc.toml` | `app/variant/wifi/desc.toml` |
+| Core id, folder on the medium, settings store | `c64vicx`, `c64vicx`, "C64 VIC-X Settings" | the same |
+| App image, `app/ops.txt`, `app/lib/setlists.h` | | the same files |
+
+- **Built:** the bitstream places and routes with timing met on the third placement pass (ExtraNetDelay_high; the first two fail
+  with -0.389 ns and -0.706 ns): 29,029 LUT (89.05 %; `mono/reports/vicx_wifi/utilization.rpt`, "Slice LUTs"), 70.5 of 75 block
+  RAM tiles ("Block RAM Tile"), worst setup slack +0.110 ns and hold +0.044 ns (`mono/reports/vicx_wifi/timing_summary.txt`), no
+  unrouted net (`mono/reports/vicx_wifi/steps.txt`).
+- **Built:** `mono/pack.sh --variant wifi` packs `dist/c64vicx-wifi.cor`: 3,357,491 bytes, kind `large`, id `c64vicx`, name
+  "C64 with VIC-X (WiFi)", short `VICX`, version 0.1.0-wifi, the WiFi tile; `cor_pack.py check` reads it back. Its record 6 is 57,509
+  bytes. The app in it is byte for byte the Ethernet bundle's (1,490,900 bytes, the same sha256).
+- **Built:** `app/regen.sh` makes `app/desc.toml` and `app/ops.txt` again without a changed byte, and the wifi description beside
+  them. That description has the three Wi-Fi rows of TRX64-Ultimate's menu (status, network, address) in place of the two Ethernet
+  rows, and no group "Ethernet" (DHCP and the static address of the wired interface).
+- **Read:** the name is in the description as well as in the manifest because the application starts the machine only when the
+  two are equal (`coreapp/src/start.cc`, `bundle_names`; this description has no `core_id`, so the name decides).
+- **Read:** the WiFi needs nothing from this core's menu. The network and its password are the host's WiFi page; the address
+  settings are the host's too, read by the base at its start (`coreapp/src/hostwifi.cc`); the row "WiFi" on the System page
+  (`coreapp/src/menutree.cc`) switches the radio.
+- **Read, and why the Ethernet capability bit stays set:** `TRX_CUT eth` alone leaves CAPAB_ETH_RMII at 1, so the application
+  makes its Ethernet interface on a MAC that is a stub: it never sends or receives. Patch 0004 can set the bit to 0
+  (`build.sh --eth-cap 0`), and then Gideon's RMII driver makes no interface (`rmii_interface.cc`). This build does not, because
+  the "Ethernet Settings" store goes with the interface and the base's `net.fx` returns when that store is missing
+  (`coreapp/src/netops.cc`, `fx_net`): the host name, the network password, the services' switches and the time settings would
+  not reach the stack, and `netsvc_apply` (the REST password and switch, the ident service, the DMA service on TCP 64, syslog)
+  would not run. That is a matter for the SDK's base; with it changed, `--eth-cap 0` is the cleaner build.
+- **Read, a consequence:** the PHY's management lines are outside the cut MAC, so with a cable in the socket the application sees
+  a link, brings the wired interface up and asks for an address it can never get. Use this build without an Ethernet cable.
+- **Not run:** everything on a board: the start from the host, WiFi itself (no VIC-X build has had it tested), the menu's Network
+  page with the group "WiFi" first, the settings.
+- **Not known, the shared folder:** both bundles use the folder `c64vicx`, so the ROM files and the UI token are one set. The
+  settings file is shared too, and the wifi menu has five keys fewer ("Use DHCP" and the four static values). Whether a save from
+  the wifi bundle keeps or drops the Ethernet bundle's values of those keys is not read to the end and not tried; the worst case
+  is that they are back at their defaults. Whether the host's boot menu is content with two bundles of one id is not tried either
+  (it showed three bundles of one name on 2026-11-28). If either turns out badly, the cure is a folder and store of its own in
+  `app/variant/wifi/desc.toml`, at the price of a second set of ROM files.
+
 ## On the board (run, 2026-11-28)
 
 `dist/c64vicx.cor` of the build above (sha256 `b84d35eb...687741`), copied to `/SD/cores/c64vicx.cor`, the four ROM files in

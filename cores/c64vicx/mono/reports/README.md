@@ -72,6 +72,40 @@ which changes four constants. Its reports are not in this repository.
 So the debugger's last 605 LUT (the slim block after synthesis) come to 271 routed LUT and no block RAM; the slack difference is
 within what placement moves from run to run. The core's own app does not use the block (`app/lib/PROVENANCE.md`).
 
+## The WiFi variant: `vicx_wifi` (2026-11-28)
+
+`mono/build.sh build_vicx_wifi --variant wifi --bit`: the same build with the Ethernet MAC cut and the WiFi module's UART in,
+`TRX_CUT="engine streams sampler overlay cartmodels eth dbg sockaud drvdbg"`, sprites 64/16, two reDIP SIDs, JTAG debug master off.
+The sources are `bd6e682` plus the four patches; the capability bit CAPAB_ETH_RMII stays 1 (no `--eth-cap 0`, patch 0004 says why).
+Vivado 2026.2 on Windows, bitstream written.
+
+| | Routed | Of the device | Source |
+|---|---|---|---|
+| LUT | 29,029 | 89.05 % | `vicx_wifi/utilization.rpt`, "Slice LUTs" |
+| LUT after synthesis | 30,345 | 93.08 % | `vicx_wifi/utilization_synth.rpt`, "Slice LUTs*" |
+| Registers | 26,162 | 40.13 % | `vicx_wifi/utilization.rpt`, "Slice Registers" |
+| Block RAM tiles | 70.5 | 94.00 % | the same, "Block RAM Tile" |
+| DSP | 20 | 16.67 % | the same, "DSPs" |
+| Worst setup slack | +0.110 ns | third placement pass | `vicx_wifi/timing_summary.txt` (WNS), `vicx_wifi/steps.txt` |
+| Worst hold slack | +0.044 ns | | `vicx_wifi/timing_summary.txt` (WHS) |
+| Unrouted or failed nets | 0 | | `vicx_wifi/steps.txt` |
+
+Timing was not met on the first pass, as it was for `vicx_dbg`. `vicx_wifi/steps.txt` has the three passes of the copy's `build.tcl`:
+
+| Pass | Placement directive | Worst setup slack |
+|---|---|---|
+| 1 | ExtraTimingOpt | -0.389 ns |
+| 2 | AltSpreadLogic_high | -0.706 ns |
+| 3 | ExtraNetDelay_high | +0.110 ns, kept |
+
+Against `vicx_dbg`: 141 routed LUT, half a block RAM tile and one DSP less. The slack is as thin; which pass meets it is
+placement's doing, so another run of the same sources may need a different pass or fail all three.
+
+The host name is taken out of the copied reports and the cache paths in `steps.txt` are shortened to `work/`. The run used a short
+temporary folder (`vivado -tempDir`, set through `$VIVADO`) because the build folder's path was too long for Vivado's own
+temporary files on Windows; with it Vivado printed "Directory in which file top_rda.json is to be written does not exist" after
+each checkpoint it wrote. The checkpoints were written and read back by the later passes.
+
 ## What this does not show
 
 - Picture path B or C (D5). Path A costs 16 tiles here; a path with fewer tiles moves the block RAM result.
