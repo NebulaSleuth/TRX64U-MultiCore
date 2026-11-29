@@ -11,7 +11,7 @@ or **read** (taken from the code or a document, not tried). The section "On the 
 
 | File | What it is |
 |---|---|
-| `mono/core.toml` | The core's descriptor: id `c64vicx`, name "C64 with VIC-X", large core, `pipeline = false`, the build variant |
+| `mono/core.toml` | The core's descriptor: id `c64vicx`, name "C64 with VIC-X (Ethernet)", large core, `pipeline = false`, the build variant |
 | `mono/FROM` | The TRX64-Ultimate commit the C64 is taken from (T263 D7) |
 | `mono/import.sh` | Exports that commit into `mono/work/` (ignored) and applies `mono/patches/` |
 | `mono/patches/0001-vicx-port.patch` | VIC-X and its glue: bus, the VIC-II's pixel flags, VRAM in the DDR2, XRAM on the REU's memory, XRAM windows, the picture path, and stubs for the blocks that can be cut |
@@ -20,7 +20,7 @@ or **read** (taken from the code or a document, not tried). The section "On the 
 | `mono/build.sh` | Runs the flat build of `mono/work/designs/c64_basic` |
 | `mono/pack.sh` | Links the app from an SDK package and packs `c64vicx.cor` |
 | `mono/reports/` | The Vivado runs' results and reports |
-| `logo/` | The tile of the host's boot menu: `make_icon.py` draws `logo-32.png` and `icon.rgb565` (32 x 32), which `tools/pack_large_cor.sh` takes by itself |
+| `logo/` | The tile of the host's boot menu: `make_icon.py` draws `logo-32.png` and `icon.rgb565` (32 x 32), which `tools/pack_large_cor.sh` takes by itself; `make_icon.py wifi` draws the WiFi build's tile (`logo-wifi-32.png`, `icon-wifi.rgb565`: a radio fan in the corner), passed with `--icon` |
 | `app/sdk.toml` | TOML B: what the app is linked from |
 | `app/gateware.toml` | TOML A: the registers of the bitstream, identity `VICX` |
 | `app/desc.core.toml`, `app/desc.toml` | The core's description (record 6 of the `.cor`): the descriptor's data, and the generated join with the menu |
@@ -63,7 +63,7 @@ blocks this bitstream leaves out (streams, sampler, WiFi).
   debugger was there only because the trx64u application sets the CPU's address through it; this core's app does not
   (a load to an address starts with a typed SYS instead).
 - **Built:** `mono/pack.sh` packs that bitstream and the app as `dist/c64vicx.cor` (3,341,932 bytes, kind `large`, id
-  `c64vicx`, name "C64 with VIC-X", short `VICX`, version 0.1.0); `cor_pack.py check` reads it back.
+  `c64vicx`, name "C64 with VIC-X (Ethernet)" since 2026-11-28 (the author: the WiFi build gets "(WiFi)", so the boot menu tells them apart), short `VICX`, version 0.1.0); `cor_pack.py check` reads it back.
 - **Run:** host 0.2.1 starts the bundle, and the conformance tests pass on this bitstream (see "On the board").
 - **Known gap:** `trx_io.v`'s CAPS byte is a constant and still names the debug and engine pages that are stubs here.
 - **Not measured:** Vivado 2024.1, the pipeline's version.
