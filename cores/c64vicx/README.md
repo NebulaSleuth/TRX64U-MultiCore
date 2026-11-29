@@ -134,10 +134,11 @@ Ethernet cable, the ROM files in `/SD/cores/c64vicx-wifi/roms/`. Everything belo
 - **Run:** the WiFi is up under the core at the address the host had: `wifi.state` "Link up", `wifi.onoff` "On", a network name
   and an address in `wifi.ssid` and `wifi.ip`. The REST service, the UI service's grant and FTP answer.
 - **Run:** the wired interface is there without a link, as read above: `net.eth_status` "No link", `net.eth_ip` "-".
-- **Run (2026-11-29):** version 0.1.1, the same bitstream with the app linked from SDK 0.6.1 (base 4.1, upstream main d15ba01a), started
-  from host 0.2.1: "C64 with VIC-X (Ethernet)", 167 operations, BASIC READY, the saved settings read (REU 16 MB, NTSC), and the
-  same 32 of 33 conformance tests pass. `/v1/info` of this base is not valid JSON (upstream's fix is in SDK 0.6.2). The WiFi bundle
-  of 0.1.1 is on the card and was not started; no demo was run on 0.1.1.
+- **Run (2026-11-29):** version 0.1.1, the same bitstream with the app linked from SDK 0.6.2 (base 4.1, source 64bc8486), started
+  from host 0.2.1: "C64 with VIC-X (Ethernet)", 167 operations, BASIC READY, the saved settings read (REU 16 MB, NTSC),
+  `/v1/info` valid JSON with the Ultimate-format members, and the same 32 of 33 conformance tests pass. The link from SDK 0.6.1
+  ran the same way, but its `/v1/info` was not valid JSON (upstream's fix is 0.6.2). The only source change for base 4.1: the
+  Input tab's task is named "Map buttons, port 2" (`cut_menu.py`, T273 D4). Not run on 0.1.1: the WiFi bundle, a demo, host 0.3.0.
 - **Run:** the VIC-X conformance tests, 33 programs: 30 pass with the defaults, 32 with the REU on and 16 MB (t27_windows and
   t28_dma need it, as on the Ethernet build). t02_stock_unlock fails with 02 as in every build: no "VIC-X off" switch. One request
   of the first run got no answer in time and was repeated; an earlier run of the unchanged test script stopped at such a timeout.
