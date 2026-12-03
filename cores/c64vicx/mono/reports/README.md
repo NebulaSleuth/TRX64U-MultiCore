@@ -106,6 +106,19 @@ temporary folder (`vivado -tempDir`, set through `$VIVADO`) because the build fo
 temporary files on Windows; with it Vivado printed "Directory in which file top_rda.json is to be written does not exist" after
 each checkpoint it wrote. The checkpoints were written and read back by the later passes.
 
+## Version 0.1.2: `vicx012` and `vicx012_wifi` (2026-12-03)
+
+The same two variants with `mono/patches/0005-vicx-fractions-turbo-sprites.patch`: VIC-X `main` f563f40 (start fractions,
+CAP_BLIT `$5F`; the reset-during-fetch fix; the sprite collision list at the frame's end) and the turbo fix of TRX64-VIC-X
+PR #2 (`TRX_VICX` defined). Bitstreams, first placement pass each.
+
+| Run | Variant | LUT (routed) | Block RAM tiles | WNS | WHS |
+|---|---|---|---|---|---|
+| `vicx012` | eth | 29,331 (89.97 %) | 71 | +0.080 ns | +0.009 ns |
+| `vicx012_wifi` | wifi | 29,214 (89.61 %) | 70.5 | +0.261 ns | +0.051 ns |
+
+Sources: `<run>/utilization.rpt`, `<run>/timing_summary.txt`, `<run>/steps.txt`.
+
 ## What this does not show
 
 - Picture path B or C (D5). Path A costs 16 tiles here; a path with fewer tiles moves the block RAM result.

@@ -1,4 +1,4 @@
-C64 with VIC-X for TRX64U MultiCore, version 0.1.1 (2026-11-29)
+C64 with VIC-X for TRX64U MultiCore, version 0.1.2 (2026-12-03)
 ================================================================
 
 A Commodore 64 core with the VIC-X video hardware added, for the Commodore 64
@@ -55,7 +55,7 @@ desktop is used with a joystick in port 2 (this core has no mouse input).
 All eight were run on the board with both builds of 0.1.0, and in PAL and
 NTSC with the Ethernet build.
 
-Known limits of 0.1.1
+Known limits of 0.1.2
 ---------------------
 - No mouse or paddles (1351, POTX/POTY).
 - Cartridges: an Action Replay 6 image runs, with its fast loader on a real
@@ -68,6 +68,15 @@ Known limits of 0.1.1
 
 Changes
 -------
+0.1.2  VIC-X: the scaled copy can start part of the way into its first
+       source row and byte (start fractions, descriptor +28/+29, CAP_BLIT
+       bit 6). Sprite collisions are reported again when the sprite
+       window ends on the frame's last line (NTSC). A reset during a VRAM
+       read no longer leaves VRAM dead. With turbo on (Turbo Control "U64
+       Turbo Registers"), programs reach VIC-X's
+       registers; before, they reached the VIC-II's. The XRAM windows still
+       need turbo off. The Ethernet build was tested on the board; the WiFi
+       build of 0.1.2 was not started before this release.
 0.1.1  The application is built on the newer base of TRX64U MultiCore
        (SDK 0.6.2): REST answers in the Ultimate's format too, and the menu
        follows the host's newer layout rules. The FPGA part is unchanged.

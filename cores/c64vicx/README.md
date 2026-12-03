@@ -18,6 +18,7 @@ or **read** (taken from the code or a document, not tried). The section "On the 
 | `mono/patches/0002-sprite-sizes-switch.patch` | `TRX_VICX_SPR`: 64/16 or 128/32 sprites as a build switch |
 | `mono/patches/0003-core-identity.patch` | The identity word reads `VICX`, not `TRX2` |
 | `mono/patches/0004-eth-capability-switch.patch` | `TRX_ETH_CAP=0`: the Ethernet capability bit reads 0 in a build without the MAC (a switch, off by default) |
+| `mono/patches/0005-vicx-fractions-turbo-sprites.patch` | VIC-X `main` f563f40 (start fractions for the scaled copy, CAP_BLIT `$5F`; the reset-during-fetch fix; the sprite collision list when the window ends the frame), and TRX64-VIC-X's turbo fix (PR #2): with turbo on, `$D040-$D06F` are bus cycles and VIC-X is strobed once per access (`TRX_VICX`) |
 | `mono/variant.sh` | The variants `eth` (default) and `wifi`: cut list, bundle file name, suffix of name and version |
 | `mono/build.sh` | Runs the flat build of `mono/work/designs/c64_basic`, `--variant` picks the cut list |
 | `mono/pack.sh` | Links the app from an SDK package and packs `c64vicx.cor`, or with `--variant wifi` `c64vicx-wifi.cor` |
@@ -207,6 +208,23 @@ Ethernet cable, the ROM files in `/SD/cores/c64vicx-wifi/roms/`. Everything belo
   of a C64 core then skips its libraries, has no `c64.put_basic`, stops at the ROM files too and leaves it set again. It had to be
   cleared by hand in the file.
 
+## Version 0.1.2 (2026-12-03)
+
+- **Built:** `mono/patches/0005-vicx-fractions-turbo-sprites.patch` on the same import: VIC-X's three files are VIC-X `main`
+  f563f40 (0.1.1 had b3de072), so the scaled copy's start fractions (CAP_BLIT `$5F`), the reset-during-fetch fix and the sprite
+  collision list at the frame's end come in; and TRX64-VIC-X's turbo fix (its PR #2): with turbo on, `$D040-$D06F` are bus cycles
+  and VIC-X is strobed once per access. `build.tcl` now defines `TRX_VICX`, which turns the turbo side on (`c64_top.v` `VX_TURBO`).
+  Eth 29,331 LUT, 71 tiles, WNS +0.080 ns; WiFi 29,214 LUT, 70.5 tiles, WNS +0.261 ns (`mono/reports/README.md`). Packed with
+  SDK 0.6.2 as 0.1.2 and 0.1.2-wifi.
+- **Run, Ethernet bundle (C64U, host 0.2.1):** the conformance tests of VIC-X `main`: 32 of 33 with the REU on and 16 MB
+  (t02 as always; t27 and t28 need the REU, as on 0.1.1), t36_fraction included. With Turbo Control "U64 Turbo Registers" and
+  the turbo PR's test sets (`$D031` = `$0F` and `$8F`, built 2026-12-01): t01 (check 9), t02 and t27 fail as the turbo PR
+  documents; t04 fails at check `$16` (CAP_BLIT bits 5-7 read 0), which those older binaries ask and bit 6 now breaks; the
+  same t04 at 1 MHz from `main` passes. A probe under turbo read every register write back. The TRX64-VIC-X 0.1.2 build gave
+  the same results.
+- **Not run:** the WiFi bundle on the board, the demos, the turbo sim bench with VIC-X (`sim/turbo`, PR #2 ran it on the same
+  `c64_turbo.v`), turbo test sets rebuilt from `main`.
+
 ## Decided (the core's author, 2026-11-28)
 
 - **A self-managed core.** The bundle is built and released by its author, not by the pipeline (the maintainer on issue 149:
@@ -218,7 +236,7 @@ Ethernet cable, the ROM files in `/SD/cores/c64vicx-wifi/roms/`. Everything belo
 ## Gateware: an import, not a copy
 
 T263 D3 and D7 describe a copy: the core's own host files as `cores/c64scpu/mono/host`, and `c64_basic` at a pinned
-commit. This folder keeps the C64 as an import (a pinned commit of TRX64-Ultimate plus four patches) for now, because:
+commit. This folder keeps the C64 as an import (a pinned commit of TRX64-Ultimate plus five patches) for now, because:
 
 - **The size of a copy.** `c64_basic` at the pinned commit reads 644 files of `cores/`, `designs/`, `vendor/` and
   `constraints/` of TRX64-Ultimate. `cores/c64scpu/mono` copies only the host files (64) because its C64 is this
