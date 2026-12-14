@@ -76,9 +76,7 @@ Changes
        the blitter filled VRAM could be lost, and a port read during such
        a fill returned $FF. New in VIC-X: the DMA fault bit (IRQ_STAT bit
        3) and protected lists (DMA_CMD bit 3); CAP_BLIT reads $DF.
-       The Ethernet build was tested on the board. The WiFi build was
-       started there but not tested: the board's network cable was plugged
-       in, and with it the WiFi build does not come up on the network.
+       Both builds were tested on the board.
 0.1.2  VIC-X: the scaled copy can start part of the way into its first
        source row and byte (start fractions, descriptor +28/+29, CAP_BLIT
        bit 6). Sprite collisions are reported again when the sprite

@@ -251,9 +251,12 @@ Four faults found with a game on the board, and two additions to VIC-X. `mono/re
   check `$0F` with Turbo Control "U64 Turbo Registers", t02 as always); the turbo set (`$D031` = `$8F`) as on 0.1.2 (t01, t02,
   t27, and the set's old t04, which now stops at check `$10`: IRQ_EN keeps bit 3). The TRX64-VIC-X 0.1.3 build gave the same
   results.
-- **Not run:** the WiFi bundle beyond its start. The host started it; with the board's network cable plugged in it did not come up
-  on the network (the package's README says to use it without the cable), and nobody was at the board. The demos. The turbo sim
-  bench.
+- **Run, WiFi bundle (same board, over WiFi with the network cable out, later on 2026-12-14, after the release was published):**
+  the same programs with the same results: `reu_turbo` twice (0 extra bytes), `port_fill` twice (0 lost, 0 wrong reads),
+  `list_stress` (every counter 0), `t37_dma_fault`, `t04_id_caps`; 32 conformance tests pass at 1 MHz (t01, t02 fail as above),
+  29 in the turbo set (t01, t02, t04, t27 as above). No REST request had to be repeated. With the cable in, this bundle does not
+  come up on the network at all: the first attempt, with nobody at the board, ended there.
+- **Not run:** the demos. The turbo sim bench.
 
 ## Decided (the core's author, 2026-11-28)
 
