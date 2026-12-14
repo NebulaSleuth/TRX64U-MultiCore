@@ -1,4 +1,4 @@
-C64 with VIC-X for TRX64U MultiCore, version 0.1.2 (2026-12-03)
+C64 with VIC-X for TRX64U MultiCore, version 0.1.3 (2026-12-14)
 ================================================================
 
 A Commodore 64 core with the VIC-X video hardware added, for the Commodore 64
@@ -55,7 +55,7 @@ desktop is used with a joystick in port 2 (this core has no mouse input).
 All eight were run on the board with both builds of 0.1.0, and in PAL and
 NTSC with the Ethernet build.
 
-Known limits of 0.1.2
+Known limits of 0.1.3
 ---------------------
 - No mouse or paddles (1351, POTX/POTY).
 - Cartridges: an Action Replay 6 image runs, with its fast loader on a real
@@ -68,6 +68,17 @@ Known limits of 0.1.2
 
 Changes
 -------
+0.1.3  Fixes for faults found with a game on the board. With turbo on, an
+       REU transfer could move one byte more than asked (a write to $DF01
+       in the cycle a badline starts was taken twice), and a read of a
+       VIC-X data port could return $FF before its data had arrived. At
+       any speed, bytes the CPU wrote to VRAM through a data port while
+       the blitter filled VRAM could be lost, and a port read during such
+       a fill returned $FF. New in VIC-X: the DMA fault bit (IRQ_STAT bit
+       3) and protected lists (DMA_CMD bit 3); CAP_BLIT reads $DF.
+       The Ethernet build was tested on the board. The WiFi build was
+       started there but not tested: the board's network cable was plugged
+       in, and with it the WiFi build does not come up on the network.
 0.1.2  VIC-X: the scaled copy can start part of the way into its first
        source row and byte (start fractions, descriptor +28/+29, CAP_BLIT
        bit 6). Sprite collisions are reported again when the sprite

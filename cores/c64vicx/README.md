@@ -19,6 +19,7 @@ or **read** (taken from the code or a document, not tried). The section "On the 
 | `mono/patches/0003-core-identity.patch` | The identity word reads `VICX`, not `TRX2` |
 | `mono/patches/0004-eth-capability-switch.patch` | `TRX_ETH_CAP=0`: the Ethernet capability bit reads 0 in a build without the MAC (a switch, off by default) |
 | `mono/patches/0005-vicx-fractions-turbo-sprites.patch` | VIC-X `main` f563f40 (start fractions for the scaled copy, CAP_BLIT `$5F`; the reset-during-fetch fix; the sprite collision list when the window ends the frame), and TRX64-VIC-X's turbo fix (PR #2): with turbo on, `$D040-$D06F` are bus cycles and VIC-X is strobed once per access (`TRX_VICX`) |
+| `mono/patches/0006-port-wait-reu-guard-dma-fault.patch` | VIC-X's branch `dma-fault` at fcd7ff7 (its pull requests 18 and 19: `port_rdy`, four write-queue entries kept for the CPU, the blitter's pause for a waiting port fetch, the DMA fault bit and protected lists, CAP_BLIT `$DF`), and TRX64-VIC-X's port-read wait and REU guard (its pull requests 3 and 4) |
 | `mono/variant.sh` | The variants `eth` (default) and `wifi`: cut list, bundle file name, suffix of name and version |
 | `mono/build.sh` | Runs the flat build of `mono/work/designs/c64_basic`, `--variant` picks the cut list |
 | `mono/pack.sh` | Links the app from an SDK package and packs `c64vicx.cor`, or with `--variant wifi` `c64vicx-wifi.cor` |
@@ -225,6 +226,35 @@ Ethernet cable, the ROM files in `/SD/cores/c64vicx-wifi/roms/`. Everything belo
 - **Not run:** the WiFi bundle on the board, the demos, the turbo sim bench with VIC-X (`sim/turbo`, PR #2 ran it on the same
   `c64_turbo.v`), turbo test sets rebuilt from `main`.
 
+## Version 0.1.3 (2026-12-14)
+
+Four faults found with a game on the board, and two additions to VIC-X. `mono/reports/README.md` has the builds.
+
+- **Built:** `mono/patches/0006-port-wait-reu-guard-dma-fault.patch` on the same import.
+  - *An REU transfer in turbo could move one byte too many.* The turbo engine's bus cycle ends only at a PHI2 fall with RDY; a
+    write to `$DF01` in the cycle BA goes low stayed on the bus through the badline and the transfer, and the REU took it again
+    when the transfer ended. `c64_top.v` hides such an access from the REU until the stage lets go of it (`reu_wheld`). `c64_reu.v`
+    and the stage are TRX64-Ultimate's own, so the stock core very likely has this too; it was not tested there.
+  - *A read of a VIC-X data port in turbo could come before its block.* VIC-X now says when a port's byte is there (`port_rdy`)
+    and `c64_top.v` holds the read by RDY until then (`vx_pw_hold`, `vx_pwait`); a read that has waited 255 cycles is made anyway.
+  - *CPU port writes to VRAM were lost while the blitter filled VRAM*, about half of them at any CPU speed: the blitter kept the
+    shared write queue full. It now leaves four entries to the CPU.
+  - *A port read during a fill found no block until the fill ended.* The blitter now pauses for a port that waits.
+  - *New:* the DMA fault bit (`IRQ_STAT`/`IRQ_EN` bit 3) and protected lists (`DMA_CMD` bit 3); CAP_BLIT reads `$DF`. VIC-X's
+    `hdl/dma-fault-protected-lists.md`.
+  Eth 29,409 LUT, 71 tiles, WNS +0.112 ns; WiFi 29,209 LUT, 70.5 tiles, WNS +0.117 ns. Packed with the app of 0.1.2 (`--no-app`:
+  the app is unchanged) as 0.1.3 and 0.1.3-wifi.
+- **Run, Ethernet bundle (C64U, host 0.2.1, PAL):** VIC-X's board tests `tests/hw`: `reu_turbo` (0 extra bytes in 60,000 turbo
+  fetches with the screen on; 0.1.2: 77 and 96), `port_fill` (0 of 51,200 port writes lost during fills, 0 wrong reads during
+  fills; 0.1.2: about 27,000 lost), `list_stress` (8,000 lists uploaded and run at once, at 1 MHz and `$D031` = `$8F`, with REU
+  fetches and with interrupts: every counter 0), `t37_dma_fault`. The conformance tests of VIC-X: 32 pass at 1 MHz (t01 fails
+  check `$0F` with Turbo Control "U64 Turbo Registers", t02 as always); the turbo set (`$D031` = `$8F`) as on 0.1.2 (t01, t02,
+  t27, and the set's old t04, which now stops at check `$10`: IRQ_EN keeps bit 3). The TRX64-VIC-X 0.1.3 build gave the same
+  results.
+- **Not run:** the WiFi bundle beyond its start. The host started it; with the board's network cable plugged in it did not come up
+  on the network (the package's README says to use it without the cable), and nobody was at the board. The demos. The turbo sim
+  bench.
+
 ## Decided (the core's author, 2026-11-28)
 
 - **A self-managed core.** The bundle is built and released by its author, not by the pipeline (the maintainer on issue 149:
@@ -236,7 +266,7 @@ Ethernet cable, the ROM files in `/SD/cores/c64vicx-wifi/roms/`. Everything belo
 ## Gateware: an import, not a copy
 
 T263 D3 and D7 describe a copy: the core's own host files as `cores/c64scpu/mono/host`, and `c64_basic` at a pinned
-commit. This folder keeps the C64 as an import (a pinned commit of TRX64-Ultimate plus five patches) for now, because:
+commit. This folder keeps the C64 as an import (a pinned commit of TRX64-Ultimate plus six patches) for now, because:
 
 - **The size of a copy.** `c64_basic` at the pinned commit reads 644 files of `cores/`, `designs/`, `vendor/` and
   `constraints/` of TRX64-Ultimate. `cores/c64scpu/mono` copies only the host files (64) because its C64 is this

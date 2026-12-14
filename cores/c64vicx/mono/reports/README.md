@@ -119,6 +119,24 @@ PR #2 (`TRX_VICX` defined). Bitstreams, first placement pass each.
 
 Sources: `<run>/utilization.rpt`, `<run>/timing_summary.txt`, `<run>/steps.txt`.
 
+## Version 0.1.3: `vicx013` and `vicx013_wifi` (2026-12-14)
+
+The same two variants with `mono/patches/0006-port-wait-reu-guard-dma-fault.patch`: VIC-X's branch `dma-fault` at fcd7ff7
+(`port_rdy`, the write queue's entries for the CPU, the blitter's pause for a waiting port fetch, the DMA fault bit and protected
+lists: CAP_BLIT `$DF`), the port-read wait and the REU guard in `c64_top.v`. Bitstreams, first placement pass each.
+
+| Run | Variant | LUT (routed) | Block RAM tiles | WNS | WHS |
+|---|---|---|---|---|---|
+| `vicx013` | eth | 29,409 (90.21 %) | 71 | +0.112 ns | +0.012 ns |
+| `vicx013_wifi` | wifi | 29,209 (89.60 %) | 70.5 | +0.117 ns | +0.051 ns |
+
+Sources: `<run>/utilization.rpt`, `<run>/timing_summary.txt`, `<run>/steps.txt`.
+
+A first pair of 0.1.3 builds (eth +0.016 ns, wifi +0.079 ns) was thrown away: one hunk of the patch had not applied, `c64_top.v`
+left VIC-X's `port_rdy` unconnected, and every port read waited out the 255-cycle limit (seen on the board as tests that passed
+but took three times as long). The patch as committed was checked by importing afresh and comparing the new logic with
+TRX64-VIC-X's line by line.
+
 ## What this does not show
 
 - Picture path B or C (D5). Path A costs 16 tiles here; a path with fewer tiles moves the block RAM result.
