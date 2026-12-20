@@ -271,7 +271,7 @@ Four faults found with a game on the board, and two additions to VIC-X. `mono/re
   `eth`. The application is byte for byte that release's `trx64u` application; only the descriptor carries the name
   "C64 with VIC-X", for both bundles (no "(Ethernet)" or "(WiFi)" in the name).
 - **Read:** Ethernet 29,898 LUT, WNS +0.004 ns; WiFi 29,770 LUT, 70.5 block RAM tiles, WNS +0.124 ns (that
-  repository's pull request 5 and `docs/vicx/builds/wifi/`).
+  repository's merge of upstream 0.4.2, `114af34`, and its `docs/vicx/builds/wifi/`).
 - **Run, Ethernet bundle (C64U, host 0.3.3, NTSC, REU 16 MB, 2026-12-16):** swapped in as `/SD/cores/c64vicx.cor` over
   0.1.3, whose settings and ROM files it took. VIC-X's conformance tests: 33 of 34 (t02 as always). `t37_dma_fault`,
   `port_fill`, `reu_turbo` and `list_stress` pass.
