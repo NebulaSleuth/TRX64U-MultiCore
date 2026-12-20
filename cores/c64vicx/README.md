@@ -258,6 +258,30 @@ Four faults found with a game on the board, and two additions to VIC-X. `mono/re
   come up on the network at all: the first attempt, with nobody at the board, ended there.
 - **Not run:** the demos. The turbo sim bench.
 
+## Version 0.1.4 (2026-12-19)
+
+0.1.4 is not built from this folder. Its two bundles come from the core's own repository,
+[NebulaSleuth/TRX64-Ultimate](https://github.com/NebulaSleuth/TRX64-Ultimate) (TRX64 Ultimate with VIC-X, branches
+`c64vicx` and `wifi`), where the port is kept in step with upstream: the Ethernet bundle from the tag
+`c64vicx-0.1.4-eth`, the WiFi bundle from `c64vicx-0.1.4-wifi`, both by that repository's `tools/vicx_release.sh`
+(`docs/vicx/RELEASE.md` there). `mono/` here (the import at `bd6e682` and its six patches) and `app/` stay at 0.1.3.
+
+- **Read:** the bundles are TRX64 Ultimate 0.4.2 (`1157c2e`) with VIC-X v1 as in 0.1.3 (VIC-X `main` `fcd7ff7`,
+  CAP_BLIT `$DF`), the cut list `engine streams sampler overlay cartmodels dbgslim sockaud drvdbg avout` and `wifi` or
+  `eth`. The application is byte for byte that release's `trx64u` application; only the descriptor carries the name
+  "C64 with VIC-X", for both bundles (no "(Ethernet)" or "(WiFi)" in the name).
+- **Read:** Ethernet 29,898 LUT, WNS +0.004 ns; WiFi 29,770 LUT, 70.5 block RAM tiles, WNS +0.124 ns (that
+  repository's pull request 5 and `docs/vicx/builds/wifi/`).
+- **Run, Ethernet bundle (C64U, host 0.3.3, NTSC, REU 16 MB, 2026-12-16):** swapped in as `/SD/cores/c64vicx.cor` over
+  0.1.3, whose settings and ROM files it took. VIC-X's conformance tests: 33 of 34 (t02 as always). `t37_dma_fault`,
+  `port_fill`, `reu_turbo` and `list_stress` pass.
+- **Not run:** the WiFi bundle, on any board. A new installation. The application's menus, drives and cartridges; the
+  Protopad, the POT lines and the board's buttons that 0.4.2 brings; the turbo test set; the demos but `video`.
+- **Built:** the package `vicx-trx64-0.1.4.zip` holds the two bundles as `cores/c64vicx.cor` and
+  `cores/c64vicx-wifi.cor`, `release/README.txt` and ten demos: the nine of the 0.1.3 package and `shooter` (Sky
+  Raxor) assembled with `VICX_DEMO_DEFS=SPR64` for this core's 64 sprites, from VIC-X `main` `c9e9f9c`. `unlock` is left
+  out: it uses 112 sprites.
+
 ## Decided (the core's author, 2026-11-28)
 
 - **A self-managed core.** The bundle is built and released by its author, not by the pipeline (the maintainer on issue 149:
