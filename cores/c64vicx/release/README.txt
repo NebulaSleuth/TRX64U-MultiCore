@@ -2,7 +2,7 @@ C64 with VIC-X for TRX64U MultiCore, version 0.1.3 (2026-12-14)
 ================================================================
 
 A Commodore 64 core with the VIC-X video hardware added, for the Commodore 64
-Ultimate / Ultimate 64 Elite II running the TRX64U MultiCore host, plus eight
+Ultimate / Ultimate 64 Elite II running the TRX64U MultiCore host, plus nine
 VIC-X demos. Not an official TRX64 release.
 
 Two builds of the same core. Pick the one that matches how your board is on
@@ -50,10 +50,17 @@ Run a demo
 3. In the menu's file browser select the demo's .reu file, "Load into REU".
 4. Select the demo's .prg file, "Run PRG".
 
-Demos: parallax, bullets, gallery, bigworld, wide, sixteen, blitter, desktop.
+Demos: parallax, bullets, gallery, bigworld, wide, sixteen, blitter, desktop,
+video.
 desktop is used with a joystick in port 2 (this core has no mouse input).
-All eight were run on the board with both builds of 0.1.0, and in PAL and
-NTSC with the Ethernet build.
+The first eight were run on the board with both builds of 0.1.0, and in PAL
+and NTSC with the Ethernet build.
+video was added to this package on 2026-12-19: 48 seconds of full-motion
+video in 256 colors with sound, looping. It plays 25 pictures a second on a
+PAL machine and 30 on an NTSC machine. Its .reu file is 16 MB, and "Load
+into REU" takes about half a minute. It was run on the board in NTSC with a
+newer Ethernet build of this core, not with the two builds in this package.
+In PAL it was run only in the VICE emulator.
 
 Known limits of 0.1.3
 ---------------------
@@ -68,6 +75,8 @@ Known limits of 0.1.3
 
 Changes
 -------
+2026-12-19  The video demo was added to this package. The cores and the
+       other demos are the files of 0.1.3 as published on 2026-12-14.
 0.1.3  Fixes for faults found with a game on the board. With turbo on, an
        REU transfer could move one byte more than asked (a write to $DF01
        in the cycle a badline starts was taken twice), and a read of a
