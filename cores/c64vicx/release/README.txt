@@ -2,8 +2,8 @@ C64 with VIC-X for TRX64U MultiCore, version 0.2.0 (2026-12-23)
 ================================================================
 
 A Commodore 64 core with the VIC-X video hardware added, for the Commodore 64
-Ultimate running the TRX64U MultiCore host, plus ten VIC-X demos. Not an
-official TRX64 release.
+Ultimate running the TRX64U MultiCore host, plus ten VIC-X demos and VIC-X
+BASIC. Not an official TRX64 release.
 
 0.2.0 has VIC-X v2.0: a maths unit and a no-badlines bit. It is one build
 with both networks, Ethernet and WiFi, where 0.1.4 had a build for each:
@@ -72,6 +72,30 @@ video, shooter.
   this core now has room for. It is not in this package and was not tried on
   the board.
 
+VIC-X BASIC (added 2026-12-23)
+------------------------------
+VIC-X BASIC adds 26 statements and 5 functions to BASIC V2 for the layers,
+palette, sprites, blitter and VRAM, so a VIC-X program takes a few lines
+without POKE arithmetic. The commands:
+https://extrastrength.com/vic-x-docs.html#vxbasic
+
+The vicx-basic folder has it (vxbasic.prg) and its disk (vxbasic.d64),
+which holds VIC-X BASIC and seven examples.
+1. Copy the vicx-basic folder to the SD card.
+2. In the menu's file browser select vxbasic.d64 and mount it on drive 8.
+3. Type LOAD"VXBASIC",8 and RUN. It prints VIC-X BASIC 1.0.
+4. Load an example: LOAD"DETECT",8 and RUN.
+The examples on the disk: DETECT (what the machine has, and the v2
+features), BITMAP, SPRITE, FADE, TILES, MATHS (the v2 maths unit) and
+NOBADL (the v2 no-badlines bit). Each switches VIC-X on itself (VXON).
+On VIC-X v2.0 every command works except VMODE 5 to 9 (?ILLEGAL QUANTITY
+ERROR) and VTEXT, which need VIC-X v3.
+The core does not install VIC-X BASIC by itself: load it again after a
+reset, and load the examples from the disk: a loader that resets the C64
+removes VIC-X BASIC.
+The disk was run in VICE when the package was made, not on the Commodore 64
+Ultimate.
+
 What is new in 0.2.0
 --------------------
 - VIC-X v2.0. VERSION ($D042) reads $02, CAP_FEAT bit 7 is set and CAP_FEAT2
@@ -121,7 +145,6 @@ Known limits of 0.2.0
 - Some functions of TRX64 Ultimate are cut to make room for VIC-X: Timewarp,
   the UDP streams, the sample player and the disk drive's debugger.
 - The XRAM windows need turbo off.
-- VIC-X BASIC is not included.
 
 Changes
 -------
