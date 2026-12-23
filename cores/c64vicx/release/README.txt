@@ -114,9 +114,9 @@ Known limits of 0.2.0
 - 16 sprites on a line (VICE and the MiSTer core have 32).
 - The FPGA is full: all 75 block RAM tiles are in use.
 - In one test session the wired address did not answer for 7 to 20 seconds,
-  about ten times within twenty minutes, while the WiFi address kept
-  answering. It did not happen in the hours before or the hour after. The
-  cause is not known.
+  about ten times within twenty minutes, and once more an hour later, while
+  the WiFi address kept answering. It did not happen in the hours before.
+  The cause is not known.
 - No analogue picture on the A/V port; the picture is on HDMI.
 - Some functions of TRX64 Ultimate are cut to make room for VIC-X: Timewarp,
   the UDP streams, the sample player and the disk drive's debugger.

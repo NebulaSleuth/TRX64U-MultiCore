@@ -302,7 +302,8 @@ stay at 0.1.3.
   `reu_turbo`, `list_stress`, `turbo_irq` and `turbo_speed` pass. 26 self-checking VIC-II programs of VICE's test
   collection give the same verdicts as on 0.1.4.
 - **Seen and not explained:** in one session the wired address did not answer for 7 to 20 s about ten times within
-  twenty minutes, while the WiFi address did; not in the hours before or the hour after.
+  twenty minutes, and once more an hour later, while the WiFi address did; not in the hours before. A 16 MB FTP download
+  from the card does not cause it (40 connections during one, the slowest 0.15 s).
 - **Not run:** WiFi without the cable. A new installation, or the file copied over 0.1.4. The application's menus,
   drives and cartridges, the cartridge models and the debugger that are back in the build. A PAL machine. The demos.
 - **Built:** the package `vicx-trx64-0.2.0.zip` holds the bundle as `cores/c64vicx.cor`, `release/README.txt` and the
