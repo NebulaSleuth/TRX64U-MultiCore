@@ -282,6 +282,32 @@ Four faults found with a game on the board, and two additions to VIC-X. `mono/re
   Raxor) assembled with `VICX_DEMO_DEFS=SPR64` for this core's 64 sprites, from VIC-X `main` `c9e9f9c`. `unlock` is left
   out: it uses 112 sprites.
 
+## Version 0.2.0 (2026-12-22)
+
+0.2.0 is VIC-X v2.0 and one bundle with both networks. Like 0.1.4 it is not built from this folder: it comes
+from the core's own repository, [NebulaSleuth/TRX64-Ultimate](https://github.com/NebulaSleuth/TRX64-Ultimate), tag
+`c64vicx-0.2.0`, by that repository's `tools/vicx_release.sh` (`docs/vicx/RELEASE.md` there). `mono/` and `app/` here
+stay at 0.1.3.
+
+- **Read:** the bundle is TRX64 Ultimate 0.4.2 with VIC-X v2.0 (VIC-X `d374521`): `CAP_FEAT2` `$A0` (the maths unit and
+  the no-badlines bit, whose hook is in the VIC-II, `vicii.v` `vx_nobadl` and `vx_hidegfx`), `VERSION` `$02`, 128
+  sprites in the table and 16 on a line, both layers from VIC-X's shared engine (`LAYER_SHARED`). The shared engine
+  freed the room for both networks, the full debugger and the cartridge models: the cut list is
+  `engine streams sampler overlay sockaud drvdbg avout`. The application is byte for byte 0.1.4's.
+- **Read:** 29,867 LUT (91.6 %), all 75 block RAM tiles, WNS +0.043 ns, on the eighth placement directive tried in the
+  trial and the first in the release build, which reproduced it (that repository's `docs/vicx/builds/both/`).
+- **Run (C64U, host 0.3.3, NTSC, REU 16 MB, 2026-12-22):** as `/SD/cores/c64vicx-v15.cor` beside 0.1.4, with a copy of
+  its ROM files and settings. VIC-X's conformance tests: 37 of 45 pass, 6 skip (features of VIC-X v3 the build does not
+  have), t01 fails on the turbo setting and t02 as always. `ram_check`, `vram_check`, `reu_check`, `port_fill`,
+  `reu_turbo`, `list_stress`, `turbo_irq` and `turbo_speed` pass. 26 self-checking VIC-II programs of VICE's test
+  collection give the same verdicts as on 0.1.4.
+- **Seen and not explained:** in one session the wired address did not answer for 7 to 20 s about ten times within
+  twenty minutes, while the WiFi address did; not in the hours before or the hour after.
+- **Not run:** WiFi without the cable. A new installation, or the file copied over 0.1.4. The application's menus,
+  drives and cartridges, the cartridge models and the debugger that are back in the build. A PAL machine. The demos.
+- **Built:** the package `vicx-trx64-0.2.0.zip` holds the bundle as `cores/c64vicx.cor`, `release/README.txt` and the
+  ten demos of the 0.1.4 package, byte for byte.
+
 ## Decided (the core's author, 2026-11-28)
 
 - **A self-managed core.** The bundle is built and released by its author, not by the pipeline (the maintainer on issue 149:
