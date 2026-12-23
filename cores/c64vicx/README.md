@@ -282,7 +282,7 @@ Four faults found with a game on the board, and two additions to VIC-X. `mono/re
   Raxor) assembled with `VICX_DEMO_DEFS=SPR64` for this core's 64 sprites, from VIC-X `main` `c9e9f9c`. `unlock` is left
   out: it uses 112 sprites.
 
-## Version 0.2.0 (2026-12-22)
+## Version 0.2.0 (2026-12-23)
 
 0.2.0 is VIC-X v2.0 and one bundle with both networks. Like 0.1.4 it is not built from this folder: it comes
 from the core's own repository, [NebulaSleuth/TRX64-Ultimate](https://github.com/NebulaSleuth/TRX64-Ultimate), tag

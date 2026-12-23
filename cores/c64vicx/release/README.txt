@@ -1,4 +1,4 @@
-C64 with VIC-X for TRX64U MultiCore, version 0.2.0 (2026-12-22)
+C64 with VIC-X for TRX64U MultiCore, version 0.2.0 (2026-12-23)
 ================================================================
 
 A Commodore 64 core with the VIC-X video hardware added, for the Commodore 64
