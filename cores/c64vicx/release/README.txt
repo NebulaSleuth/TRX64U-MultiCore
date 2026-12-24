@@ -1,12 +1,13 @@
-C64 with VIC-X for TRX64U MultiCore, version 0.2.0 (2026-12-23)
+C64 with VIC-X for TRX64U MultiCore, version 0.2.1 (2026-12-24)
 ================================================================
 
 A Commodore 64 core with the VIC-X video hardware added, for the Commodore 64
 Ultimate running the TRX64U MultiCore host, plus ten VIC-X demos and VIC-X
 BASIC. Not an official TRX64 release.
 
-0.2.0 has VIC-X v2.0: a maths unit and a no-badlines bit. It is one build
-with both networks, Ethernet and WiFi, where 0.1.4 had a build for each:
+0.2.1 has VIC-X v2.1: v2.0's maths unit and no-badlines bit, and the frame
+latch, which lets a program scroll the layers without tearing the picture.
+It is one build with both networks, Ethernet and WiFi, as 0.2.0 is:
 
   cores/c64vicx.cor
 
@@ -19,6 +20,10 @@ What you need
 
 Install
 -------
+Over 0.2.0: copy the new c64vicx.cor over the old one, under the same name.
+The boot menu's entry, the ROM files and the settings stay. (This is how it
+was run on the board.)
+
 Over 0.1.4's Ethernet build: copy the new c64vicx.cor over the old one. The
 boot menu's entry, the ROM files and the settings stay.
 
@@ -40,9 +45,8 @@ New:
 3. In the host's boot menu press F3, go to /SD/cores, select the .cor file
    and press A to add it to the boot menu.
 4. Start "C64 with VIC-X" from the boot menu.
-The board runs were made with the file under another name beside 0.1.4, with
-a copy of 0.1.4's ROM files and settings. Copying it over 0.1.4 itself was
-not tried.
+0.2.1 was run on the board copied over 0.2.0. Copying it over 0.1.4, or a
+new installation, was not tried.
 
 Run a demo
 ----------
@@ -88,13 +92,42 @@ which holds VIC-X BASIC and seven examples.
 The examples on the disk: DETECT (what the machine has, and the v2
 features), BITMAP, SPRITE, FADE, TILES, MATHS (the v2 maths unit) and
 NOBADL (the v2 no-badlines bit). Each switches VIC-X on itself (VXON).
-On VIC-X v2.0 every command works except VMODE 5 to 9 (?ILLEGAL QUANTITY
+On VIC-X v2.x every command works except VMODE 5 to 9 (?ILLEGAL QUANTITY
 ERROR) and VTEXT, which need VIC-X v3.
 The core does not install VIC-X BASIC by itself: load it again after a
 reset, and load the examples from the disk: a loader that resets the C64
 removes VIC-X BASIC.
-The disk was run in VICE when the package was made, not on the Commodore 64
-Ultimate.
+TILES uses the frame latch where the machine has it (VCTRL PEEK(53320) OR
+64 after VMODE); on v2.0 it starts SCROLL when raster line 128 begins (192
+on PAL), so the writes land in the border. TILES was run on the board with
+0.2.1 and scrolls without a tear; the other examples were run in VICE.
+
+What is new in 0.2.1
+--------------------
+- VIC-X v2.1: the frame latch. CTRL ($D048) bit 6, reported by CAP_FEAT
+  ($D047) bit 5, so CAP_FEAT reads $BF (0.2.0: $9F). While the bit is set
+  the two layers use a copy of their setup (mode, base, scroll, stride and
+  the rest) made when the frame starts and when the bit is set: a change
+  written while the picture is drawn shows from the next frame, all at
+  once. CTRL itself, the palette, the layer order and the wide window
+  still take effect line by line. VERSION still reads $02.
+    https://extrastrength.com/vic-x-docs.html#v21
+- The VIC-X BASIC disk's TILES uses it.
+Nothing else changed: the application, the sprites (128, 16 on a line),
+CAP_BLIT ($DF) and the networks are 0.2.0's.
+
+Tested (Commodore 64 Ultimate, host 0.3.3, NTSC, 2026-12-24)
+------------------------------------------------------------
+Copied over 0.2.0. VIC-X's conformance tests, 47 of them: 39 pass, among
+them the frame latch's (t48, t49), 6 end with SKIP (features of VIC-X v3),
+2 fail as on 0.2.0 (t01 because the turbo registers were switched on in the
+settings, t02 as on every build so far). The board tests port_fill,
+reu_turbo and list_stress pass. TILES from the VIC-X BASIC disk scrolls
+without a tear (watched on the screen).
+Not tested with 0.2.1: the other board tests and VICE's VIC-II programs
+(run with 0.2.0 below), WiFi without an Ethernet cable, a new
+installation, the application's menus, drives and cartridges, the
+debugger, a PAL machine, the demos.
 
 What is new in 0.2.0
 --------------------
@@ -133,7 +166,7 @@ Not tested: WiFi without an Ethernet cable; a new installation; the
 application's menus, drives and cartridges; the debugger; the Protopad, the
 POT lines and the buttons; a PAL machine; the demos.
 
-Known limits of 0.2.0
+Known limits of 0.2.1
 ---------------------
 - 16 sprites on a line (VICE and the MiSTer core have 32).
 - The FPGA is full: all 75 block RAM tiles are in use.
@@ -148,6 +181,7 @@ Known limits of 0.2.0
 
 Changes
 -------
+0.2.1  See "What is new in 0.2.1".
 0.2.0  See "What is new in 0.2.0".
 0.1.4  On TRX64 Ultimate 0.4.2 (0.1.3: an older one), whose application it
        has under this core's name. A CPU write to $0000 or $0001 puts the
@@ -170,6 +204,6 @@ Source
 ------
 This core is free software under the GNU General Public License, version 3.
   Core:  https://github.com/NebulaSleuth/TRX64-Ultimate
-         tag c64vicx-0.2.0
+         tag c64vicx-0.2.1
   VIC-X: https://github.com/NebulaSleuth/VIC-X
 Specification and documentation: https://extrastrength.com/vic-x-docs.html

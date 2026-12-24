@@ -282,6 +282,24 @@ Four faults found with a game on the board, and two additions to VIC-X. `mono/re
   Raxor) assembled with `VICX_DEMO_DEFS=SPR64` for this core's 64 sprites, from VIC-X `main` `c9e9f9c`. `unlock` is left
   out: it uses 112 sprites.
 
+## Version 0.2.1 (2026-12-24)
+
+0.2.1 is 0.2.0 with VIC-X v2.1. Built like 0.2.0, not from this folder: from
+[NebulaSleuth/TRX64-Ultimate](https://github.com/NebulaSleuth/TRX64-Ultimate), tag `c64vicx-0.2.1`, by that repository's
+`tools/vicx_release.sh`, which now passes `VICX_FEAT=63` from `vicx.env` as `TRX_VICX_FEAT`.
+
+- **Read:** VIC-X tag `v2.1` (fd7f8bf): the frame latch, CTRL bit 6 by `CAP_FEAT` bit 5 (`CAP_FEAT` reads `$BF`), `flat`,
+  `f_set` and `s_set` in `vicx.vhd`. Everything else is 0.2.0's, the application byte for byte.
+- **Read:** 29,932 LUT (91.8 %), all 75 block RAM tiles, WNS +0.195 ns on the first placement directive (that repository's
+  `docs/vicx/builds/both/`).
+- **Run (C64U, host 0.3.3, NTSC, 2026-12-24):** copied over 0.2.0 as `/SD/cores/c64vicx.cor`. VIC-X's conformance tests:
+  39 of 47 pass, t48 and t49 (the frame latch) among them, 6 skip, t01 fails on the turbo setting and t02 as always.
+  `port_fill`, `reu_turbo` and `list_stress` pass. VIC-X BASIC's TILES scrolls without a tear (watched on the screen).
+- **Not run with 0.2.1:** the other board tests and VICE's VIC-II programs (0.2.0's results stand for what did not
+  change), and what 0.2.0 did not run.
+- **Built:** `vicx-trx64-0.2.1.zip` is 0.2.0's package with the new bundle, this `release/README.txt` and the VIC-X
+  BASIC disk with the new TILES; the demos byte for byte.
+
 ## Version 0.2.0 (2026-12-23)
 
 0.2.0 is VIC-X v2.0 and one bundle with both networks. Like 0.1.4 it is not built from this folder: it comes
